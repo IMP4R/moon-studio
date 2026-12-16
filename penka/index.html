@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пенка — кофе и выпечка на Покровке</title>
+<meta name="description" content="Кофейня «Пенка» в Москве. Кофе, домашние лимонады и выпечка каждый день с 8 до 21. Меню и цены.">
+<meta name="theme-color" content="#ffea93">
+<link rel="icon" href="ideas/walk.svg">
+<link rel="preload" href="ideas/u.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="ideas/g.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">Перейти к меню</a>
+<main>
+<section class="hero" id="top" aria-label="Кофейня Пенка">
+<header><span>Кофейня в Москве</span><span>Каждый день с 8 до 21</span><a href="#visit">Покровка, 12 ↘</a></header>
+<h1>ПЕНКА</h1>
+<div class="poster">
+<p>Кофе с собой <br>и булочку<br>в дорогу!</p>
+<div class="start"><button class="mascot" type="button" aria-label="Поздороваться со стаканчиком">
+<svg viewBox="0 0 600 440" aria-hidden="true">
+<g stroke="#192bae" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#ffea93">
+<g class="shadow"><ellipse cx="288" cy="408" rx="188" ry="7" fill="#192bae" stroke="none"/></g>
+<g class="hop">
+<g class="rear">
+<path fill="none" stroke-width="17" d="M259 260Q234 343 146 313"/>
+<g transform="rotate(25 136 304)">
+<path d="M160 285L155 332Q128 337 119 365Q108 386 87 376C61 365 71 303 85 275Q115 261 160 285Z" fill="#fffdf3"/>
+<path d="M99 270Q77 310 87 376M140 283L136 331M116 324L133 331M110 338L126 345"/>
+</g></g>
+<g class="front">
+<path fill="none" stroke-width="17" d="M319 260Q327 349 421 361"/>
+<g transform="rotate(-22 431 358)">
+<path d="M394 329L433 321C461 284 519 316 516 367Q481 397 395 385Z" fill="#fffdf3"/>
+<path d="M396 367Q465 379 515 353M420 326L421 363M443 314L454 330M459 308L470 324"/></g></g>
+<g class="torso"><g class="breath"><g fill="none" stroke-width="17">
+<path d="M201 166C143 154 146 215 107 203M386 165Q477 197 476 104"/></g>
+<g transform="rotate(-13 290 150)">
+<path d="M186 70L211 268Q282 296 371 268L396 70Z" fill="#fffdf3"/>
+<path d="M185 90Q289 110 395 90L395 77L185 68Z" fill="#192bae"/>
+<path d="M169 78L176 51L194 48L203 25Q290 12 374 25L384 47L402 52L410 78Q299 94 169 78Z"/>
+<path d="M194 48Q286 37 384 47M215 260Q292 281 368 260" fill="none" stroke-width="5"/>
+<g class="gaze"><g class="eyes"><g fill="#192bae"><ellipse cx="279" cy="147" rx="7" ry="23"/><ellipse cx="331" cy="147" rx="7" ry="23"/></g></g></g>
+<path class="smile" d="M253 187Q305 254 352 181M244 193L259 180M344 176L360 184" fill="none"/>
+</g>
+<path d="M106 182C91 169 64 178 53 198S48 248 63 250Q75 260 87 250Q108 256 115 236Q142 218 112 209L123 193Z" fill="#fffdf3"/>
+<path d="M86 250L87 234M64 250L65 233M115 236L106 230"/>
+<g class="wave"><path d="M452 117Q423 97 416 71C414 52 438 58 448 75L437 34C433 10 453 5 463 29L477 60L494 19C502 1 524 9 516 33L502 70C525 61 541 84 518 106L497 125Z" fill="#fffdf3"/>
+<path d="M451 76Q486 72 476 103M501 70Q474 89 494 101Q503 104 514 94" fill="none"/>
+<path d="M441 108L501 122L494 142L437 129Z"/></g>
+<g class="rays"><path d="M542 36L559 20M548 57L576 52M413 31L396 14M26 166L54 156M19 141L84 128" fill="none"/></g>
+</g></g></g></g></svg></button></div>
+<a class="press" href="#menu">Что в меню?</a>
+</div>
+</section>
+<section class="board" id="menu" aria-labelledby="heading" tabindex="-1">
+<div>
+<h2 id="heading">МЕНЮ</h2>
+<nav aria-label="Разделы меню">
+<a href="#coffee">Кофе</a>
+<a href="#drinks">Без кофе</a>
+<a href="#bakery">Выпечка</a>
+</nav>
+</div>
+<div class="receipt" aria-live="polite">
+<section id="coffee">
+<h3>Кофе</h3>
+<dl>
+<div><dt>Эспрессо <small>35 мл</small></dt><dd>170 ₽</dd></div>
+<div><dt>Фильтр <small>250 мл</small></dt><dd>210 ₽</dd></div>
+<div><dt>Капучино <small>250 мл</small></dt><dd>260 ₽</dd></div>
+<div><dt>Флэт уайт <small>200 мл</small></dt><dd>290 ₽</dd></div>
+<div><dt>Латте <small>350 мл</small></dt><dd>310 ₽</dd></div>
+</dl>
+<p>На овсяном или кокосовом молоке +60 ₽</p>
+</section>
+<section id="drinks">
+<h3>Без кофе</h3>
+<dl>
+<div><dt>Какао <small>300 мл</small></dt><dd>270 ₽</dd></div>
+<div><dt>Матча-латте <small>300 мл</small></dt><dd>340 ₽</dd></div>
+<div><dt>Облепиховый чай <small>400 мл</small></dt><dd>310 ₽</dd></div>
+<div><dt>Айс-шоколад <small>350 мл</small></dt><dd>320 ₽</dd></div>
+<div><dt>Мятный лимонад <small>350 мл</small></dt><dd>280 ₽</dd></div>
+</dl>
+<p>Какао и матчу можем сделать на растительном молоке +60 ₽</p>
+</section>
+<section id="bakery">
+<h3>Выпечка</h3>
+<dl>
+<div><dt>Круассан <small>80 г</small></dt><dd>190 ₽</dd></div>
+<div><dt>Булочка с корицей <small>120 г</small></dt><dd>230 ₽</dd></div>
+<div><dt>Слойка с вишней <small>110 г</small></dt><dd>250 ₽</dd></div>
+<div><dt>Бриошь с кремом <small>100 г</small></dt><dd>260 ₽</dd></div>
+<div><dt>Банановый хлеб <small>130 г</small></dt><dd>240 ₽</dd></div>
+</dl>
+<p>Попросите у стойки, и мы подогреем выпечку.</p>
+</section>
+</div>
+</section>
+<section id="about">
+<div class="story">
+<h2>К восьми<br> уже печём!</h2>
+<p>Пока на Покровке открываются первые двери, мы достаём из печи булочки с корицей и завариваем фильтр. Заходите за завтраком по пути на работу.</p>
+<p>Есть минутка? Берите чашку и садитесь у окна. Оттуда видно, как просыпается улица.</p>
+</div>
+<div class="photos">
+<img src="ideas/hands.jpg" width="1920" height="2880" alt="Бариста наливает молоко в чашку" loading="lazy">
+<img src="assets/bake.jpg" width="1920" height="1536" alt="Круассаны посыпают сахарной пудрой" loading="lazy">
+</div>
+</section>
+<section id="visit">
+<svg class="shop" role="img" aria-label="Кофейня Пенка с полосатым навесом" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+<path id="awning" d="M0 0h62v22a31 29 0 0 1-62 0Z"/>
+<g id="plant"><path d="M0 0Q-67-61-40-77Q-17-87 0-5Q-22-116 5-117Q32-114 9-6Q46-93 54-62Q59-42 9 0Z" fill="#ffea93"/><path d="M-30-5H36L26 54H-20Z" fill="#fffdf3"/><path d="M-28 9h60"/></g>
+</defs>
+<g stroke="#ffea93" fill="#192bae" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M35 380H568M75 380V107H524V380M89 106V25H511V106"/>
+<path d="M107 202H303V345H107ZM333 380V202H486V380M354 223H465V335H354Z" fill="#fffdf3"/>
+<path d="M75 105H524L547 151H51Z" fill="#fffdf3"/>
+<path d="M75 105H131L113 151H51ZM187 105H243L237 151H175ZM300 105H357L361 151H299ZM412 105H468L485 151H423Z" fill="#ffea93"/>
+<g transform="translate(51 151)">
+<use href="#awning" fill="#ffea93"/><use href="#awning" x="62" fill="#fffdf3"/><use href="#awning" x="124" fill="#ffea93"/><use href="#awning" x="186" fill="#fffdf3"/><use href="#awning" x="248" fill="#ffea93"/><use href="#awning" x="310" fill="#fffdf3"/><use href="#awning" x="372" fill="#ffea93"/><use href="#awning" x="434" fill="#fffdf3"/>
+</g>
+<g stroke="#192bae">
+<path d="M164 265H233Q230 310 198 310T164 265ZM234 271Q269 267 249 285L227 291M154 313H248" fill="none"/><path class="steam" d="M188 252Q177 244 190 228M210 252Q199 244 213 228" fill="none"/>
+<g class="sign"><path d="M382 263L409 233L436 263" fill="none" stroke-width="4"/>
+<rect x="373" y="261" width="72" height="35" rx="3" transform="rotate(-8 409 278)"/>
+</g><circle cx="369" cy="317" r="4"/>
+<path d="M124 217L142 217L124 235ZM286 330V311L267 330Z" stroke="none"/>
+</g>
+<path d="M185 85V46H216V85M238 45V85H265M238 46H265M238 65H260M287 45V85M317 45V85M287 65H317M340 45V85M369 45L340 65L369 85M388 85L405 45L423 85M394 74H418" stroke-width="10" fill="none"/>
+<use href="#plant" x="70" y="325"/><use href="#plant" x="520" y="325"/>
+<path d="M15 397H131M463 397H584M224 397H383M40 89L13 75M59 66L41 34M548 75L569 49M562 97L590 91"/>
+</g></svg>
+
+<div><h2>ЗАХОДИТЕ!</h2>
+<p>Москва, Покровка, 12<br>Каждый день с 8:00 до 21:00</p>
+<a class="press" href="https://yandex.ru/maps/213/moscow/?text=Москва%2C%20Покровка%2012" target="_blank" rel="noopener">Яндекс Карты ↗</a></div>
+</section>
+</main>
+<footer><span>Пенка · Дизайн-концепт</span><a href="#menu">Меню</a><a href="#about">О кофейне</a><a href="#top">Наверх ↑</a></footer>
+</body></html>

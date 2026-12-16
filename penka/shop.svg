@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+<path id="awning" d="M0 0h62v22a31 29 0 0 1-62 0Z"/>
+<g id="plant"><path d="M0 0Q-67-61-40-77Q-17-87 0-5Q-22-116 5-117Q32-114 9-6Q46-93 54-62Q59-42 9 0Z" fill="#ffea93"/><path d="M-30-5H36L26 54H-20Z" fill="#fffdf3"/><path d="M-28 9h60"/></g>
+</defs>
+<g stroke="#ffea93" fill="#192bae" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M35 380H568M75 380V107H524V380M89 106V25H511V106"/>
+<path d="M107 202H303V345H107ZM333 380V202H486V380M354 223H465V335H354Z" fill="#fffdf3"/>
+<path d="M75 105H524L547 151H51Z" fill="#fffdf3"/>
+<path d="M75 105H131L113 151H51ZM187 105H243L237 151H175ZM300 105H357L361 151H299ZM412 105H468L485 151H423Z" fill="#ffea93"/>
+<g transform="translate(51 151)">
+<use href="#awning" fill="#ffea93"/><use href="#awning" x="62" fill="#fffdf3"/><use href="#awning" x="124" fill="#ffea93"/><use href="#awning" x="186" fill="#fffdf3"/><use href="#awning" x="248" fill="#ffea93"/><use href="#awning" x="310" fill="#fffdf3"/><use href="#awning" x="372" fill="#ffea93"/><use href="#awning" x="434" fill="#fffdf3"/>
+</g>
+<g stroke="#192bae">
+<path d="M164 265H233Q230 310 198 310T164 265ZM234 271Q269 267 249 285L227 291M154 313H248M188 252Q177 244 190 228M210 252Q199 244 213 228" fill="none"/>
+<path d="M382 263L409 233L436 263" fill="none" stroke-width="4"/>
+<rect x="373" y="261" width="72" height="35" rx="3" transform="rotate(-8 409 278)"/>
+<circle cx="369" cy="317" r="4"/>
+<path d="M124 217L142 217L124 235ZM286 330V311L267 330Z" stroke="none"/>
+</g>
+<path d="M185 85V46H216V85M238 45V85H265M238 46H265M238 65H260M287 45V85M317 45V85M287 65H317M340 45V85M369 45L340 65L369 85M388 85L405 45L423 85M394 74H418" stroke-width="10" fill="none"/>
+<use href="#plant" x="70" y="325"/><use href="#plant" x="520" y="325"/>
+<path d="M15 397H131M463 397H584M224 397H383M40 89L13 75M59 66L41 34M548 75L569 49M562 97L590 91"/>
+</g></svg>
