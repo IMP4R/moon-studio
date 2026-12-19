@@ -3,7 +3,7 @@ const track=document.querySelector('.web-carousel');if(!track)return;
 const slides=[...track.children],reduced=matchMedia('(prefers-reduced-motion: reduce)');let index=0,drag=null,suppress=false;
 const records=slides.map(el=>({el,video:el.querySelector('video'),visible:false}));
 const offset=i=>slides[i].offsetLeft-slides[0].offsetLeft;
-function sync(r){if(!r.video.src&&r.visible){r.video.src=r.video.dataset.src;r.video.load()}if(records[index]===r&&r.visible&&!document.hidden&&!reduced.matches)r.video.play().catch(()=>{});else r.video.pause()}
+function sync(r){if(!r.video)return;if(!r.video.src&&r.visible){r.video.src=r.video.dataset.src;r.video.load()}if(records[index]===r&&r.visible&&!document.hidden&&!reduced.matches)r.video.play().catch(()=>{});else r.video.pause()}
 function update(){index=slides.reduce((n,s,i)=>Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(n)-track.scrollLeft)?i:n,0);records.forEach(sync)}
 function move(i,instant=false){track.scrollTo({left:offset(Math.max(0,Math.min(slides.length-1,i))),behavior:instant||reduced.matches?'instant':'smooth'})}
 track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1),true)}});

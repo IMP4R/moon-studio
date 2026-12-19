@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#172844}
+.screen{min-height:100svh;display:grid;place-items:center}
+.frame{margin:0;width:min(100vw,133.333svh);aspect-ratio:4/3;position:relative;overflow:hidden;container-type:inline-size}
+.still{display:block;width:100%;height:auto}
+.window{position:absolute;inset:0;overflow:hidden}
+.roll{position:absolute;left:10%;right:5.5%;top:100%;font-family:"Times New Roman","Noto Serif",serif;font-size:6.25cqw;line-height:1.04;font-weight:400;color:#367bd5;opacity:.81;animation:roll 24s linear infinite both}
+.roll p{margin:0 0 .11em}
+.roll time{display:block;font-variant-numeric:tabular-nums}
+.roll [lang="ja"]{font-size:.84em;line-height:1.18}
+@keyframes roll{from{transform:translateY(-3%)}to{transform:translateY(-100%)}}
+.frame.is-paused .roll{animation-play-state:paused}
+.control,.pause{position:absolute;bottom:0;right:0;width:44px;height:44px;background:transparent;border:0;color:white;cursor:pointer}
+.pause{right:44px}
+.control span,.pause span{display:none}
+.control:focus-visible,.pause:focus-visible{width:auto;min-width:44px;background:#172844;outline:2px solid white;outline-offset:-3px}
+.control:focus-visible span,.pause:focus-visible span{display:block}
+@media(prefers-reduced-motion:reduce){
+ .roll{position:static;padding:3% 6% 3% 10%;animation:none}
+ .window{background:#e2ebffdc;overflow:auto}
+ .roll{color:#174a96;opacity:1}
+}
+.frame{width:100%;height:100svh;aspect-ratio:auto;container-type:size}
+.still{height:100%;object-fit:cover}
+.roll{font-size:clamp(26px,min(6.25cqw,8.33cqh),80px);max-width:22ch;color:#367bd5;text-shadow:0 0 .025em #dbe8ff}
+@media (max-width:600px){.roll{left:7%;right:5%;max-width:none}}
+.lofi{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.lofi[hidden]{display:none}
+.frame.is-rendered .window{position:absolute;width:1px;height:1px;left:0;top:0;inset:auto;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.frame.is-rendered .roll{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .frame.is-rendered .window{width:auto;height:auto;inset:0;clip-path:none;white-space:normal;overflow:auto;background:#e2ebffb8}
+}
+.lofi{image-rendering:pixelated;filter:blur(.67px)}
+.lofi-text{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.lofi-text[hidden]{display:none}
+.scene-play{position:absolute;z-index:3;right:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);min-height:44px;min-width:44px;border:0;background:#172844a8;color:#f5f8ff;font:600 14px/1 system-ui,sans-serif;padding:.5rem .85rem;cursor:pointer}
+.scene-play:hover,.scene-play:focus-visible{background:#172844;color:white}
+.is-playing .scene-play:not(:hover):not(:focus-visible){opacity:0}
+.frame:not(.is-rendered) .roll{animation:none}
+.frame.is-outro .scene-play:not(:focus-visible){opacity:0}
+.frame.sky-only .window{visibility:hidden}
+.scene-play:not(:focus-visible),.intro-credit{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.frame{cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+ .is-intro .window{visibility:hidden}
+ .is-intro .intro-credit{z-index:2;left:10%;bottom:18%;width:auto;height:auto;margin:0;padding:.4em;clip-path:none;white-space:normal;color:#e6eeff;background:#172844b0}
+}
