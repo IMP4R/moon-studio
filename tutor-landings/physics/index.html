@@ -224,7 +224,7 @@ ol{padding-left:1.5em}
  .subjects button{font-size:17px;gap:10px}
  .subjects small{font-size:13px}
  .turns{display:none}
- .pause,body:not([data-mode="0"]) .pause{bottom:16%;width:44px;height:44px;right:-2vw}
+ .pause,body:not([data-mode="0"]) .pause{bottom:16%;width:44px;height:44px;right:0}
  #experiment{width:100%}
  #experiment p{margin-top:14px;min-height:0;max-width:32em}
  .back{margin:0 0 7px;font-size:15px}
@@ -332,7 +332,7 @@ body[data-mode="1"] .subjects button:not([aria-pressed=true]){opacity:.73}
  .subjects button{flex-direction:row;font-size:14px;gap:10px}
  .subjects button svg{width:39px}
  .subjects small{display:none}
- .pause,body:not([data-mode="0"]) .pause{bottom:2px;right:-2vw}
+ .pause,body:not([data-mode="0"]) .pause{bottom:2px;right:0}
  .testing #experiment{width:44vw}
  #experiment .back{margin-top:-6px}
  #experiment .question{font-size:24px;max-width:none;text-wrap:initial}
@@ -429,7 +429,7 @@ dialog .bio img{min-height:100%;object-position:50% 32%}
 dialog:has(#explain:not(:empty)) .plate{align-content:center}
 #sound[aria-pressed=true] path{stroke:#37bdfb}
 [data-mode="1"] #sound[aria-pressed=true] path{stroke:#1757ad}
-.pause[aria-label="Включить анимацию"] svg{width:20px}
+.pause .icon{width:20px;height:20px}
 @media(min-width:901px){
   .art{pointer-events:none}
   .testing #model{width:55%;right:.5%}
@@ -659,6 +659,7 @@ input[type=range]:focus-visible{outline-offset:0}
 <defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="2.8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
 </defs>
 </svg>
@@ -682,7 +683,7 @@ input[type=range]:focus-visible{outline-offset:0}
 <button class="try" data-go="experiment"><span><svg class="icon"><use href="#play"/></svg></span>Начать опыт</button>
 </div></div>
 <div id="experiment" hidden></div>
-<button class="pause" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg class="icon"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="2.8"/></svg></button>
+<button class="pause" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg></button>
 </main>
 <footer>
 <div class="subjects" role="group" aria-label="Выбери тему">
@@ -929,7 +930,7 @@ soundButton.onclick=()=>{
 }
 document.addEventListener('visibilitychange',level)
 
-function svg(id){return '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function svg(id){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>'}
 const trial='<button class="primary" data-go="trial">Пробный урок '+svg('ne')+'</button>'
 function reveal(el){
  if(motion.matches||paused||keyboard)return
@@ -1233,7 +1234,7 @@ function run(){
 function pause(value){
  paused=value;body.toggleAttribute('data-still',paused)
  const p=$('.pause'),label=paused?'Включить анимацию':'Приостановить анимацию'
- p.setAttribute('aria-label',label);p.title=label;p.innerHTML=paused?'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10a8.15 8.15 0 1 0-1.6 7M20 3v7h-7"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>' :'<svg class="icon"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="2.8"/></svg>'
+ p.setAttribute('aria-label',label);p.title=label;p.innerHTML=paused?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10a8.15 8.15 0 1 0-1.6 7M20 3v7h-7"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>' :svg('pause')
  if(paused)document.getAnimations().forEach(a=>a.cancel())
  run()
 }
