@@ -555,6 +555,104 @@ input[type=range]:focus-visible{outline-offset:0}
  .testing .stage{min-height:667px}
  .testing .art{top:34%;bottom:176px}
 }
+
+/* Низкий экран телефона в альбомной ориентации. */
+@media (min-width:540px) and (max-width:900px) and (max-height:500px){
+ .stage,.testing .stage{min-height:320px;grid-template-rows:52px minmax(0,1fr) 58px}
+ .testing .art{inset:0 calc(-1 * var(--side)) 0 auto;width:54vw}
+ .glass{width:min(54vw,88svh);left:54%}
+ .intro p{margin-top:9px}
+ .actions{margin-top:12px}
+ .control{margin-bottom:5px}
+ .control .scale{margin-top:1px}
+ #experiment .back{margin-top:0}
+ .testing #experiment .question{font-size:clamp(21px,3vw,26px)}
+ dialog{width:min(94vw,760px)}
+ dialog .bio{display:grid;grid-template-columns: minmax(116px,30%) minmax(0,1fr)}
+ dialog .bio .plate,dialog .bio img{height:100%;min-height:100%}
+ dialog .bio img{object-position:center}
+ dialog .plate svg{width:93%;max-height:32svh}
+ dialog .bio .inner{padding:14px 18px 22px}
+ dialog .inner h2{font-size:clamp(24px,4.2vw,36px)}
+ dialog .inner p,dialog .inner li{font-size:15px}
+ dialog .goal{margin-top:9px;gap:12px}
+ dialog .inner .primary{margin-top:15px}
+ dialog details:first-of-type{margin-top:12px}
+ dialog summary{padding-block:10px;font-size:17px}
+ dialog summary:after{top:8px}
+}
+
+/* На коротком книжном экране модель остаётся между условием и шкалой. */
+@media (max-width:539px) and (max-height:650px){
+ .testing .stage{min-height:568px;grid-template-rows:48px minmax(0,1fr) 69px}
+ .testing .art{top:38%;bottom:132px}
+ .testing #experiment .back{min-height:30px!important;margin-bottom:1px}
+ .testing #experiment .question{font-size:28px}
+ .testing #experiment p{line-height:1.28;margin-top:6px}
+ .testing .control{bottom:4px}
+ .testing .control input{height:35px;margin:2px 0}
+ .testing #experiment .primary{margin-top:7px;min-height:44px}
+ .testing .pause,body:not([data-mode="0"]).testing .pause{bottom:4px!important}
+ dialog .plate{height:94px}
+ dialog .inner h2{font-size:30px}
+ dialog .goal{margin-top:10px}
+}
+
+/* На высоком планшете графика получает собственную строку. */
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){
+ .stage{grid-template-rows:96px minmax(0,1fr) 118px}
+ main{display:block}
+ .intro{padding-top:6svh}
+ h1{font-size:clamp(86px,11vw,120px)}
+ .intro p{font-size:23px;margin-top:24px}
+ .actions{position:absolute;bottom:3svh;font-size:20px}
+ .art{top:33%;bottom:12%}
+ .glass{left:49%;width:109vw}
+ #model,.testing #model{width:100%;right:0}
+ .pause,body:not([data-mode="0"]) .pause{bottom:4svh}
+ .testing #experiment{width:100%;padding-top:3svh}
+ #experiment p{min-height:0}
+ .testing .art{top:31%;bottom:21%}
+ .control{position:absolute;bottom:3svh;width:100%}
+ .testing .pause,body:not([data-mode="0"]).testing .pause{bottom:3svh}
+}
+
+/* Keeps the dialog centered and the scrollable content visible on narrow screens. */
+@media (max-width:600px) and (min-height:701px){
+ dialog[data-page="trial"],dialog[data-page="faq"]{inset:0;margin:auto}
+ dialog[data-page="trial"]{height:min(720px,91svh)}
+ dialog[data-page="trial"] #inside{max-height:100%}
+}
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){
+ dialog{width:min(72vw,650px)}
+ dialog .bio{display:block}
+ dialog .bio img{display:block;height:360px;object-position:50% 34%}
+ dialog .bio .plate{height:clamp(210px,23svh,310px)}
+ dialog .bio .plate svg{height:91%;width:92%}
+ dialog .bio .inner{padding:32px 38px 44px}
+}
+#inside{scrollbar-color:var(--sub) transparent;scrollbar-width:thin}
+#inside::-webkit-scrollbar{width:7px}
+#inside::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+@media (min-width:540px) and (max-width:900px) and (max-height:500px){
+ dialog .bio .plate,dialog .bio img{
+  position:sticky;top:0;align-self:start;
+  height:calc(91svh - 50px);min-height:0;
+ }
+ #inside{scrollbar-gutter:stable}
+}
+@media (min-width:540px) and (max-width:900px) and (max-height:360px){
+ dialog[data-page="trial"] #heading{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ dialog[data-page="trial"] .inner>p{margin-top:0}
+ dialog[data-page="trial"] .bio .inner{padding-bottom:14px}
+ dialog[data-page="trial"] #plan .choices{margin-top:10px}
+ dialog[data-page="trial"] .choices button{min-height:44px}
+}
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){
+ dialog .bio img{object-position:50% 22%}
+}
 </style></head>
 <body data-mode="0">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -933,7 +1031,9 @@ function goal(i){
   all('.choices button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===k);b.classList.toggle('correct',j===answer)})
   $('#explain').innerHTML='<p><strong>'+(answer===k?'Верно. ':'Правильный ответ — '+(answer?second:first)+'. ')+'</strong>'+solution+'</p><button class="primary" data-go="'+key+'">'+cta+' '+svg('arrow')+'</button>'
   reveal($('#explain'))
-  if($('#explain').getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom)$('#inside').scrollTo({top:$('#inside').scrollHeight,behavior:(paused||motion.matches)?'instant':'smooth'})
+  const scroller = $('#inside')
+  const excess = $('#explain').getBoundingClientRect().bottom + 12 - scroller.getBoundingClientRect().bottom
+  if (excess > 0) scroller.scrollBy({top:excess,behavior:(paused||motion.matches)?'instant':'smooth'})
  })
  reveal($('#plan'));reveal($('.plate svg'))
 }
