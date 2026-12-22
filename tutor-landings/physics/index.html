@@ -596,7 +596,7 @@ input[type=range]:focus-visible{outline-offset:0}
 </footer></div>
 <dialog aria-labelledby="heading"><button class="close" aria-label="Закрыть"><svg class="icon"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div id="inside"></div></dialog>
 <script>function createPrism(node){
- const gl=node.getContext('webgl',{antialias:false,depth:false,stencil:false,alpha:false,powerPreference:'low-power'})
+ const gl=node.getContext('webgl',{antialias:false,depth:false,stencil:false,alpha:false,powerPreference:'high-performance'})
  if(!gl)return null
  let program,clock,drive,step,elapsed=0,n=0,limit=820000,scale=1
  const setup=()=>{
