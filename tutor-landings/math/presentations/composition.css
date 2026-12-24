@@ -1,0 +1,248 @@
+/* Each phase calls for a different composition. Keep the measurements and colours
+   attached to the same objects as they move from the demonstration into the rule. */
+.folio {
+  grid-template-areas: none;
+  gap: clamp(20px, 3.5vw, 58px);
+}
+[data-theme] .folio .copy { grid-area: copy; }
+[data-theme] .folio .scene { grid-area: drawing; }
+[data-theme] .folio .controls { grid-area: controls; }
+[data-theme] .folio .formula-plaque { grid-area: formula; }
+[data-theme] .folio .work { grid-area: task; margin: 0; }
+
+[data-theme=workshop] .cover {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "copy drawing";
+}
+[data-theme=workshop] .cover .copy { align-self: end; padding-bottom: 4vh; }
+[data-theme=paper] .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "drawing";
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(17px, 2.6vh, 36px);
+}
+[data-theme=paper] .cover h1 { font-size: clamp(48px, 6.3vw, 100px); }
+[data-theme=paper] .cover h1 span { display: inline; }
+[data-theme=paper] .cover h1 span + span::before { content: " "; }
+[data-theme=paper] .cover .explanation { margin: .55em auto 0; max-width: 47ch; }
+[data-theme=paper] .cover .scene { width: min(100%, 560px, 64vh); transform: rotate(-3deg); }
+
+[data-theme] .folio.lab {
+  grid-template-columns: minmax(0, 1.54fr) minmax(0, .76fr);
+  grid-template-areas: "drawing copy" "drawing controls";
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 22px;
+}
+.folio.lab .copy { align-self: end; }
+.folio.lab .controls { align-self: start; border: 1px solid var(--line); }
+.folio.lab .scene { align-self: center; margin: 0; }
+[data-theme=workshop] .folio.lab .scene { background: #101318; }
+[data-theme=paper] .folio.lab .controls { border-radius: 17px; }
+[data-theme=paper] .folio.lab .scene { border-radius: 7px; }
+.folio.lab .scene canvas {
+  width: 100%;
+  max-height: min(68svh, 640px);
+  object-fit: contain;
+}
+.folio.lab .readings { gap: 8px; }
+.folio.lab .readings dt { overflow-wrap: anywhere; }
+
+/* An equation takes the full line, with the drawing and its explanation below. */
+[data-theme] .folio.rule {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  grid-template-areas: "formula formula" "drawing copy";
+  align-content: center;
+  row-gap: clamp(18px, 3vw, 45px);
+}
+[data-theme] .folio.rule .formula-plaque {
+  justify-self: stretch;
+  text-align: center;
+  padding: clamp(19px, 3.1vh, 44px) 12px;
+  font-size: clamp(27px, 5.2vw, 88px);
+  border-radius: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-theme] .folio.rule .scene { width: min(100%, 520px, 70vh); justify-self: center; transform: none; }
+[data-theme] .folio.rule h1 { font-size: clamp(31px, 3.65vw, 61px); }
+[data-theme=paper][data-view=rule]{--bg:#e8e2ef;}
+[data-theme=paper] .folio.rule .formula-plaque { background: #fff; color: #2d2353; border: 1px solid #6c577d32; }
+
+/* One question on a single test sheet, with the drawing as a reference. */
+[data-theme] .folio.check {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .52fr);
+  grid-template-areas: "copy drawing" "task drawing";
+  row-gap: 4px;
+  align-content: center;
+  align-items: start;
+  min-height: auto;
+  margin: clamp(22px,6vh,72px) auto;
+  padding: clamp(23px, 5vw, 73px);
+  width: min(100%, 1100px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+[data-theme] .folio.check .copy,
+[data-theme] .folio.check .work { padding: 0; background: transparent; align-self: start; margin: 0; }
+[data-theme] .folio.check .scene { align-self: center; }
+[data-theme] .folio.check .explanation { max-width: 46ch; }
+[data-theme] .folio.check h1 { font-size: clamp(35px, 4.9vw, 72px); }
+[data-theme] .folio.check .choice { background: var(--bg); }
+[data-theme] .folio.check .choice[data-state=correct]{ background: var(--solved); }
+[data-theme=paper] .folio.check { border-radius: 19px; }
+
+/* The last slide places a full-width task above the drawing and response area. */
+[data-theme] .folio.transfer {
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+  grid-template-areas: "copy copy" "drawing task";
+  align-content: center;
+  row-gap: clamp(16px, 3vh, 38px);
+}
+[data-theme] .folio.transfer .copy {
+  display: grid;
+  grid-template-columns:minmax(0, 1.24fr) minmax(0, .76fr);
+  column-gap:clamp(20px, 3.5vw, 58px);
+  align-items: end;
+  align-self: stretch;
+  padding-bottom: clamp(11px, 2vh, 22px);
+  border-bottom: 1px solid var(--line);
+}
+[data-theme] .folio.transfer .context { grid-column:1/-1; }
+[data-theme] .folio.transfer h1 { font-size: clamp(39px, 5.2vw, 89px); }
+[data-theme] .folio.transfer h1 span { display:inline; }
+[data-theme] .folio.transfer h1 span + span::before { content:" "; }
+[data-theme] .folio.transfer .explanation { margin-top: 0; }
+[data-theme] .folio.transfer .scene { width: min(100%, 720px, 87vh); justify-self: start; }
+[data-theme] .folio.transfer .work {
+  align-self: center;
+  padding: clamp(16px, 2.45vw, 33px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  min-width: 0;
+}
+[data-theme] .folio.transfer .choices { margin: 0; }
+[data-theme] .folio.transfer .response { margin: 12px 0 0; }
+[data-theme=workshop][data-view=transfer] { --bg: #151929; --paper: #1a2030; }
+[data-theme=paper][data-view=transfer] { --bg: #e6ece3; }
+[data-theme=paper] .folio.transfer .scene { border-radius: 6px; border: 1px solid #aebdae; }
+
+@media (min-width: 761px) and (max-height: 680px) {
+  [data-theme] .folio.rule .scene { width: min(100%, 51vh); }
+  [data-theme=paper] .cover .scene { width: min(100%, 57vh); }
+  [data-theme] .folio.transfer .scene { width: min(100%, 73vh); }
+}
+@media (max-width: 760px) {
+  [data-theme] .folio.cover, [data-theme] .folio.lab, [data-theme] .folio.rule,
+  [data-theme] .folio.check, [data-theme] .folio.transfer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 17px;
+  }
+  [data-theme] .folio.cover { grid-template-areas: "copy" "drawing"; }
+  [data-theme=workshop] .cover .copy { padding-bottom: 0; }
+  [data-theme=paper] .cover .scene { width: min(96%, 460px); }
+  [data-theme=paper] .cover h1 { font-size: clamp(45px, 12vw, 75px); }
+  [data-theme] .folio.lab { grid-template-areas: "copy" "drawing" "controls"; grid-template-rows: auto; }
+  [data-theme] .folio.rule { grid-template-areas: "copy" "formula" "drawing"; }
+  [data-theme] .folio.rule .scene { width: min(100%, 420px); }
+  [data-theme] .folio.rule h1 { font-size: clamp(35px, 9.5vw, 62px); }
+  [data-theme] .folio.check { grid-template-areas: "copy" "drawing" "task"; padding: 18px; margin-block: 16px; }
+  [data-theme] .folio.check h1 { font-size: clamp(33px, 9vw, 57px); }
+  [data-theme] .folio.check .scene { width: min(100%, 330px); justify-self: center; }
+  [data-theme] .folio.transfer { grid-template-areas: "copy" "drawing" "task"; }
+  [data-theme] .folio.transfer .scene { width: min(100%, 475px); justify-self: center; }
+  [data-theme] .folio.transfer .copy { display:block; }
+  [data-theme] .folio.transfer .explanation { margin-top:.65em; }
+}
+@media (orientation: landscape) and (min-width: 520px) and (max-width: 760px) {
+  [data-theme] .folio.cover, [data-theme] .folio.lab, [data-theme] .folio.rule,
+  [data-theme] .folio.check, [data-theme] .folio.transfer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  [data-theme] .folio.cover { grid-template-areas: "copy drawing"; }
+  [data-theme=paper] .cover { text-align: left; }
+  [data-theme=paper] .cover h1 { font-size: clamp(33px, 6.8vw, 49px); }
+  [data-theme] .folio.lab { grid-template-areas: "drawing copy" "drawing controls"; }
+  [data-theme] .folio.rule { grid-template-areas: "formula formula" "drawing copy"; }
+  [data-theme] .folio.check { grid-template-areas: "copy drawing" "task drawing"; }
+  [data-theme] .folio.transfer { grid-template-areas: "copy copy" "drawing task"; }
+}
+.folio h1 { overflow-wrap: anywhere; }
+.folio .scene figure { min-width: 0; }
+.folio .scene figcaption {
+  font-size: clamp(14px, 1.25vw, 19px);
+  color: var(--muted);
+  padding-top: 8px;
+  text-align: center;
+}
+[data-theme] .folio.rule.comparison {
+  grid-template-areas: "copy formula" "drawing drawing";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+[data-theme] .folio.rule.comparison .scene {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  width: min(100%, 990px);
+  box-shadow: none;
+}
+[data-theme] .folio.rule.comparison .scene canvas {
+  background: #e1e8dd;
+}
+[data-theme] .folio.check.comparison {
+  grid-template-areas: "copy copy" "drawing drawing" "task task";
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 1180px);
+  padding: clamp(17px, 3.2vw, 41px);
+  gap: 20px;
+}
+[data-theme] .folio.check.comparison .copy {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  column-gap: 24px;
+  align-items: end;
+}
+.folio.check.comparison .context { grid-column:1/-1; }
+.folio.check.comparison .explanation { margin-top: 0; }
+[data-theme] .folio.check.comparison .scene {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  width: min(100%, 880px);
+  justify-self: center;
+  filter: none;
+}
+[data-theme] .folio.check.comparison .work { justify-self: center; }
+[data-theme] .folio.check.comparison .choices { justify-content:center; }
+
+@media (min-width:761px) and (max-height:680px) {
+  [data-theme] .folio.rule.comparison .scene { width:min(100%,115vh); }
+  [data-theme] .folio.check.comparison .scene { width:min(100%,108vh); }
+}
+@media (max-width:760px) {
+  [data-theme] .folio.rule.comparison {
+    grid-template-areas: "copy" "drawing" "formula";
+    grid-template-columns: minmax(0,1fr);
+  }
+  [data-theme] .folio.check:not(.comparison) {
+    grid-template-areas: "copy copy" "task drawing";
+    grid-template-columns: minmax(0, 1fr) minmax(100px,.9fr);
+    gap: 12px;
+  }
+  [data-theme] .folio.check:not(.comparison) .choices { margin-top:0; }
+  [data-theme] .folio.check:not(.comparison) .choice { padding-inline:9px; }
+  [data-theme] .folio.check:not(.comparison) .scene { align-self:start; }
+  [data-theme] .folio.check.comparison .copy { display:block; }
+  [data-theme] .folio.check.comparison .explanation { margin-top:.6em; }
+}
+[data-theme=workshop] .cover[data-subject=tangent] h1 {
+  font-size: clamp(42px, 6.15vw, 108px);
+  overflow-wrap: normal;
+}
+@media (max-width:760px) {
+  [data-theme=workshop] .cover[data-subject=tangent] h1 { font-size: clamp(35px, 9.3vw, 61px); }
+}
+@media (orientation:landscape) and (min-width:520px) and (max-width:760px) {
+  [data-theme=workshop] .cover[data-subject=tangent] h1 { font-size: clamp(29px, 5.2vw, 45px); }
+}

@@ -1,0 +1,237 @@
+const {W, H, fmt, drawScene, measureScene} = window.lessonDrawing;
+const deck = document.querySelector('#deck');
+const steps = document.querySelector('#steps');
+const back = document.querySelector('#backward');
+const forward = document.querySelector('#forward');
+const id = new URLSearchParams(location.search).get('lesson');
+const lesson = Object.hasOwn(series,id) ? series[id] : undefined;
+const values = new Map();
+const attempts = new Map();
+let number = 0;
+
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if(className)node.className = className;
+  return node;
+}
+
+function drawing(scene,type,position,caption,correct=false) {
+  const canvas = element('canvas');
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',caption);
+  drawScene(canvas,scene,type,position,correct);
+  document.fonts.ready.then(()=>{
+    if(canvas.isConnected && type!=='lab')drawScene(canvas,scene,type,position,correct);
+  });
+  return canvas;
+}
+
+function showCatalog() {
+  document.body.dataset.theme='catalog';
+  document.querySelector('#origin').hidden=true;
+  document.querySelector('#catalog').hidden=true;
+  const header = element('div','','catalog-title');
+  header.append(element('h1','Математика в действии'),element('p','Четыре урока с чертежами, которыми можно управлять.'));
+  const groups = element('div','','collections');
+  for(const [name,collection] of Object.entries(collections)){
+    const section = element('section','','collection '+name);
+    section.append(element('h2',collection.title));
+    for(const [key,item] of Object.entries(series).filter(([,item])=>item.collection===name&&!item.template)){
+      const link = element('a','','catalog-entry');
+      link.href='?lesson='+key+'#1';
+      const canvas = drawing(item.scene,'cover',item.slides[0].pose,'');
+      canvas.setAttribute('aria-hidden','true');
+      canvas.removeAttribute('role');
+      const caption = element('div','','catalog-caption');
+      caption.append(element('h3',item.title),element('p',item.description));
+      link.append(canvas,caption);
+      section.append(link);
+    }
+    const template = element('a','Шаблон урока','template-link');
+    template.href='?lesson='+(name==='paper'?'template-brilliant':'template-bunsen')+'#1';
+    const site = element('a','На сайт репетитора','template-link');
+    site.href=collection.back;
+    const nav = element('div','','collection-links');
+    nav.append(site,template);
+    section.append(nav);
+    groups.append(section);
+  }
+  deck.append(header,groups);
+}
+
+function bindStageInput(canvas, panel, scene, control) {
+  const label = element('label',control.label);
+  label.htmlFor='position';
+  const display = element('output');
+  display.htmlFor='position';
+  const dial = element('input');
+  dial.id='position';
+  dial.type='range';
+  for(const attr of ['min','max','step'])dial[attr]=control[attr];
+  dial.value=values.get(number)??control.start;
+  const readings = element('dl','','readings');
+  const header = element('div','','control-head');
+  header.append(label,display);
+  panel.append(header,dial,readings);
+  function paint() {
+    const value = Number(dial.value);
+    values.set(number,value);
+    display.value=fmt(value)+(scene==='cut'||scene==='fill'?'%':'');
+    const metrics = measureScene(scene,value);
+    readings.replaceChildren(...metrics.map(([label,value])=>{
+      const group = element('div');
+      group.append(element('dt',label),element('dd',value));
+      return group;
+    }));
+    canvas.setAttribute('aria-label',metrics.map(([key,value])=>key+' '+value).join('. ')+'.');
+    drawScene(canvas,scene,'lab',value);
+  }
+  dial.addEventListener('input',paint);
+  document.fonts.ready.then(()=>{if(canvas.isConnected)paint()});
+  canvas.classList.add('draggable');
+  let gesture;
+  const seek = event=>{
+    const rect=canvas.getBoundingClientRect();
+    const width=Math.min(rect.width,rect.height*W/H);
+    const left=rect.left+(rect.width-width)/2;
+    const x=(event.clientX-left)/width*W;
+    const requested = scene==='normal' ? (x-410)/73
+      : scene==='tangent' ? (x-392)/242
+      : gesture.value+(event.clientX-gesture.x)*(scene==='fill'?-1:1)*180/width;
+    const tick=Math.round((requested-control.min)/control.step);
+    dial.value=String(Math.max(control.min,Math.min(control.max,control.min+tick*control.step)));
+    paint();
+  };
+  canvas.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    gesture={x:event.clientX,value:Number(dial.value),id:event.pointerId};
+    canvas.setPointerCapture(event.pointerId);
+    if(scene==='normal'||scene==='tangent')seek(event);
+  });
+  canvas.addEventListener('pointermove',event=>{if(gesture?.id===event.pointerId)seek(event)});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{gesture=null});
+  paint();
+}
+
+function readStep(index) {
+  const slide=lesson.slides[index];
+  return {cover:'Вопрос',lab:'Опыт',rule:'Разбор',check:'Проверка',transfer:'Самостоятельно'}[slide.type];
+}
+
+function setSlide(index) {
+  if(index<0||index>=lesson.slides.length)return;
+  location.hash=String(index+1);
+}
+
+function render(focus=false, selected) {
+  const index=Number(location.hash.slice(1))-1;
+  number=Number.isInteger(index)&&index>=0&&index<lesson.slides.length ? index : 0;
+  const slide=lesson.slides[number];
+  document.body.dataset.view=slide.type;
+  const attempt=attempts.get(number);
+  const correct=slide.choices && attempt===slide.answer;
+  const article=element('article','','folio '+slide.type);
+  if(selected!==undefined) article.classList.add('response-update');
+  if(correct)article.classList.add('solved');
+  const words=element('div','','copy');
+  article.dataset.subject=lesson.scene;
+  const title=element('h1');
+  title.tabIndex=-1;
+  title.id='title';
+  slide.title.split('|').forEach(part=>title.append(element('span',part.trim())));
+  article.setAttribute('aria-labelledby',title.id);
+  words.append(element('p',number===0?lesson.area:readStep(number),'context'),title,element('p',slide.copy,'explanation'));
+  const fig=element('div','','scene');
+  if(slide.compare){
+    article.classList.add('comparison');
+    for(const view of slide.compare){
+      const panel=element('figure');
+      panel.append(
+        drawing(lesson.scene,slide.type,view.pose,view.caption+'. '+slide.copy),
+        element('figcaption',view.caption)
+      );
+      fig.append(panel);
+    }
+    article.append(words,fig);
+  } else {
+    const stage=drawing(lesson.scene,slide.type,slide.pose??slide.control?.start??0,slide.copy,correct);
+    fig.append(stage);
+    article.append(words,fig);
+    if(slide.control){
+      const panel=element('div','','controls');
+      bindStageInput(stage,panel,lesson.scene,slide.control);
+      article.append(panel);
+    }
+  }
+  if(slide.formula){
+    const formula = element('p',slide.formula,'formula-plaque');
+    article.insertBefore(formula,fig);
+  }
+  if(slide.choices) {
+    const work=element('section','','work');
+    const choices=element('fieldset','','choices');
+    choices.append(element('legend','Выбери ответ','visually-hidden'));
+    slide.choices.forEach((value,i)=>{
+      const b=element('button',value,'choice');
+      b.type='button';
+      b.dataset.answer=i;
+      const isSelected=attempt===i;
+      b.setAttribute('aria-pressed',String(isSelected));
+      if(isSelected)b.dataset.state=correct?'correct':'retry';
+      b.addEventListener('click',()=>{
+        attempts.set(number,i);
+        render(false,i);
+      });
+      choices.append(b);
+    });
+    work.append(choices);
+    if(attempt!==undefined){
+      const response=element('p',correct?slide.why:slide.hint,'response');
+      response.setAttribute('role','status');
+      response.prepend(element('strong',correct?'Верно. ':'Подсказка. '));
+      work.append(response);
+    }
+    article.append(work);
+  }
+  deck.replaceChildren(article);
+  steps.replaceChildren(...lesson.slides.map((_,i)=>{
+    const li=element('li');
+    const link=element('a',String(i+1));
+    link.href='#'+(i+1);
+    link.setAttribute('aria-label',readStep(i)+', слайд '+(i+1));
+    if(i===number)link.setAttribute('aria-current','step');
+    li.append(link);
+    return li;
+  }));
+  back.disabled=number===0;
+  forward.textContent=number===lesson.slides.length-1?'Все уроки':'Дальше';
+  if(selected!==undefined){
+    const answer=article.querySelector('[data-answer="'+selected+'"]');
+    answer.focus();
+  } else if(focus){
+    title.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+}
+
+if(lesson){
+  const collection=collections[lesson.collection];
+  document.title=lesson.title+' · '+collection.brand;
+  document.body.dataset.theme=lesson.collection;
+  document.querySelector('#origin').href=collection.back;
+  document.querySelector('#name').textContent=collection.brand;
+  document.querySelector('.step-nav').hidden=false;
+  back.onclick=()=>setSlide(number-1);
+  forward.onclick=()=>{
+    if(number===lesson.slides.length-1)location.href='index.html';
+    else setSlide(number+1);
+  };
+  document.addEventListener('keydown',event=>{
+    if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey||event.target.matches('input,textarea,select,[contenteditable=true]'))return;
+    if(event.key==='ArrowRight')setSlide(number+1);
+    if(event.key==='ArrowLeft')setSlide(number-1);
+  });
+  window.addEventListener('hashchange',()=>render(true));
+  render();
+} else showCatalog();

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Математика по существу: примеры разборов школьных задач, геометрия, функции и уравнения.">
+<title>Математика. По существу.</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="presentations/bunsen-entry.css">
+<link rel="stylesheet" href="math-lab.css?v=depth1">
+<script src="math-lab.js?v=keys1" defer></script>
+<script src="presentations/drawing.js" defer></script>
+<script src="presentations/entries.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div id="top"></div>
+<header class="mast wrap">
+  <a class="wordmark" href="#top" aria-label="По существу, главная"><span>ПО</span> СУЩЕСТВУ<span class="brand-dot">.</span></a>
+  <nav aria-label="По странице">
+    <div class="mast-links"><a class="desktop-link" href="#approach">Подход</a>
+    <a class="desktop-link" href="#topics">Темы</a>
+   </div>
+    <a class="pill" href="#math-lab">Открыть задачу</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+  <svg class="draft" viewBox="0 0 1440 1050" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#fff" stroke-opacity=".085"/></pattern>
+      <radialGradient id="grid-fade" cx=".49" cy=".53" r=".66"><stop offset=".08" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="fade"><rect width="1440" height="1050" fill="url(#grid-fade)"/></mask>
+    </defs>
+    <g mask="url(#fade)" fill="none" stroke="#e0e0e0" stroke-opacity=".31">
+      <rect width="1440" height="1050" fill="url(#grid)" stroke="none"/>
+      <path d="M0 575H1440M689 0V1050" stroke-opacity=".43"/>
+      <circle cx="689" cy="575" r="217" /><circle cx="689" cy="575" r="322" stroke-dasharray="2 8"/>
+      <path d="M381 821l308-246 307 246zM689 575v246m-308 0h615M0 850L1440 291M0 115L1440 941M281 0l830 1050m45-1050L427 1050" stroke-opacity=".18"/>
+      <path d="M472 575h434M689 358v434M599 378l180 394M489 504l400 142" stroke-opacity=".23"/>
+      <path d="M636 575a53 53 0 0 1 36-49M689 807h14v14" stroke-opacity=".36"/>
+      <path d="M209 30Q689 1600 1169 30" stroke-opacity=".46"/>
+      <circle cx="689" cy="575" r="3" fill="#96929a" stroke="none"/><circle cx="906" cy="575" r="3" fill="#96929a" stroke="none"/>
+      <path d="M689 575l-88 475" stroke="#8070ee" stroke-opacity=".75" stroke-width="1.25"/>
+      <path d="M831 200h18m-9-9v18M473 254h14m-7-7v14M275 614h14m-7-7v14M1039 762h14m-7-7v14" stroke-opacity=".3"/>
+    </g>
+    <g font-size="12" font-family="monospace" fill="#adabb1" opacity=".58"><text x="704" y="564">O</text><text x="909" y="566">A</text><text x="633" y="607">α</text><text x="712" y="384">r</text></g>
+  </svg>
+  <figure class="portrait" aria-label="Портрет вымышленного преподавателя">
+    <img src="portrait.webp" alt="Демонстрационный портрет репетитора" width="800" height="1000" fetchpriority="high">
+    <figcaption class="portrait-note"><span>Математика · 7–11 классы</span><strong>Алексей Воронов</strong></figcaption>
+  </figure>
+  <div class="hero-copy wrap">
+    <h1 id="headline">Математика.<br>По существу.</h1>
+    <p>Школьная математика с репетитором. Рисуем, разбираем и доказываем, чтобы понять, почему работает решение.</p>
+  </div>
+</section>
+
+<section class="topics wrap" id="topics" aria-labelledby="topic-h">
+  <div class="section-top"><h2 id="topic-h">Что разбираем.</h2></div>
+  <div class="specimens">
+    <article class="specimen algebra">
+      <div class="sample-art">
+      <svg viewBox="0 0 560 390" role="img" aria-labelledby="algebra-title">
+        <title id="algebra-title">График параболы y = x² − 4 с нулями −2 и 2</title>
+        <defs><marker id="topic-axis-arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 9 5 0 10z" fill="#efefef"/></marker></defs>
+        <g fill="none" stroke="#efefef" stroke-width="1.7" marker-start="url(#topic-axis-arrow)" marker-end="url(#topic-axis-arrow)">
+          <path d="M116 154H444"/><path d="M280 342V38"/>
+        </g>
+        <path d="M144 151v6m27-6v6m27-6v6m27-8v10m28-8v6m54-6v6m28-8v10m27-8v6m27-6v6m27-6v6M277 72h6m-7 27h8m-7 28h6m-6 54h6m-6 27h6m-6 28h6m-7 27h8m-7 27h6m-6 27h6" fill="none" stroke="#c7c7c7" stroke-width="1.1"/>
+        <path d="M280 43v290" fill="none" stroke="#9e9e9e" stroke-width="1" stroke-dasharray="4 5" opacity=".69" />
+        <path d="M204.86 55Q280 471 355.14 55" fill="none" stroke="#4383e3" stroke-width="3.2" stroke-linecap="round"/>
+        <g fill="#9b67eb" stroke="#080808" stroke-width="1.8"><circle cx="225.5" cy="154" r="4.8"/><circle cx="334.5" cy="154" r="4.8"/></g>
+        <circle cx="280" cy="263" r="4.7" fill="#4383e3" stroke="#080808" stroke-width="1.7"/>
+        <g fill="#efefef" font-size="16" font-family="Georgia,serif"><text x="217" y="176">−2</text><text x="333" y="176">2</text><text x="254" y="268">−4</text><text x="454" y="159" font-style="italic">x</text><text x="264" y="27" font-style="italic">f(x)</text><text x="280" y="373" text-anchor="middle" font-style="italic">y = x² − 4</text></g>
+      </svg>
+      </div>
+      <div class="sample-caption"><div><p class="label">Функции и графики</p><h3>Алгебра</h3></div><p>Находим корни по графику и связываем рисунок с уравнением.</p></div>
+    </article>
+    <article class="specimen geometry">
+      <div class="sample-art">
+      <svg viewBox="0 0 460 390" role="img" aria-labelledby="geometry-title">
+        <title id="geometry-title">Равнобедренный треугольник ABC, высота BH делит основание AC пополам</title>
+        <defs><pattern id="geom-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#434343" stroke-width="1" stroke-opacity=".7"/></pattern></defs>
+        <rect x="14" y="20" width="432" height="342" fill="url(#geom-grid)" />
+        <path d="M70 295l160-227 160 227z" fill="#4383e3" fill-opacity=".18" stroke="#4383e3" stroke-width="2.1"/>
+        <path d="M230 68v227M230 281h14v14" fill="none" stroke="#a371ee" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M118 295a48 48 0 0 0-20.4-39.2M342 295a48 48 0 0 1 20.4-39.2M151 290v10m158-10v10M146 186l8 6m153-6 8 6" fill="none" stroke="#a371ee" stroke-width="1.4"/>
+        <g fill="#efefef" font-size="15" font-family="Georgia,serif"><text x="54" y="312">A</text><text x="225" y="58">B</text><text x="394" y="312">C</text><text x="225" y="315">H</text><text x="103" y="278">α</text><text x="347" y="278">α</text><text x="28" y="343" font-size="18">AH = HC</text></g>
+      </svg>
+      </div>
+      <div class="sample-caption"><div><p class="label">Построения и доказательства</p><h3>Геометрия</h3></div><p>Видим связи на чертеже и проверяем каждый шаг.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="approach" class="approach">
+ <div class="wrap approach-in">
+   <div><h2>Сначала увидеть.<br>Потом доказать.</h2><p>На занятии не начинаем с готовой формулы. Сначала строим рисунок и проверяем догадку, затем переводим её на язык математики. В конце решаем соседнюю задачу, чтобы убедиться: понятно правило, а не только один пример.</p></div>
+   <a class="line-link" href="#math-lab">Попробовать на графике</a>
+   <figure class="approach-visual" aria-hidden="true">
+    <img class="approach-calculator" src="cobalt-calculator-trim.webp" alt="" width="724" height="844" loading="lazy" decoding="async">
+   </figure>
+ </div>
+</section>
+
+<section id="math-lab" class="math-lab wrap" aria-labelledby="ml-title" data-math-lab>
+ <div class="ml-intro">
+  <div><h2 id="ml-title">Сначала попробуй.</h2></div>
+  <div class="ml-toolbar">
+   <fieldset class="ml-modes"><legend class="ml-sr">Выбери задачу</legend><label><input type="radio" name="ml-kind" value="parabola" checked><span>Парабола</span></label><label><input type="radio" name="ml-kind" value="rotation"><span>Поворот фигуры</span></label></fieldset>
+  </div>
+ </div>
+ <div class="ml-experiment">
+  <div class="ml-prompt">
+   <ol class="ml-roadmap" aria-label="Шаги задачи"><li aria-current="step">01 <span>Пример</span></li><li>02 <span>Самостоятельно</span></li></ol>
+   <h3 data-ml-task tabindex="-1">Сдвинь параболу на 3 клетки вправо</h3>
+   <p data-ml-instruction>Вершина — самая нижняя точка. Она на отметке −2. Один шаг — одно деление.</p>
+  </div>
+  <div class="ml-plot">
+   <div data-ml-pane="parabola">
+   <svg class="ml-chart" viewBox="28 18 448 421" role="group" aria-label="Парабола с подвижной вершиной" aria-describedby="ml-chart-desc" data-ml-svg>
+    <desc id="ml-chart-desc">Синяя ручка двигает вершину влево и вправо. Для этого можно также нажать стрелки на клавиатуре или кнопки рядом с рисунком.</desc>
+    <defs>
+     <clipPath id="ml-plot-clip"><rect x="36" y="26" width="432" height="404"/></clipPath>
+     <linearGradient id="ml-key-blue" x2="0%" y2="100%"><stop stop-color="#508dff"/><stop offset="1" stop-color="#2861df"/></linearGradient>
+     <linearGradient id="ml-key-ring" x2="0%" y2="100%"><stop stop-color="#414147"/><stop offset="1" stop-color="#232326"/></linearGradient>
+    </defs>
+    <path d="M37 235H467M46 229L37 235l9 6m412-12 9 6-9 6M252 26V426m-6-391 6-9 6 9m-12 382 6 9 6-9" class="ml-axes"/>
+    <path d="M112 231v8m280-8v8M248 95h8m-8 280h8" class="ml-ticks"/><path d="M77 232v6m70-6v6m35-6v6m35-6v6m70-6v6m35-6v6m35-6v6m70-6v6" class="ml-ticks ml-small-ticks"/>
+    <g class="ml-axis-text"><text x="102" y="260">−4</text><text x="388" y="260">4</text><text x="225" y="101">4</text><text x="217" y="381">−4</text><text x="272" y="39" class="ml-italic">f(x)</text><text x="452" y="221" class="ml-italic">x</text></g>
+    <g clip-path="url(#ml-plot-clip)">
+     <path d="M182 235V337" class="ml-vertex-guide" data-ml-vertex-guide/>
+     <path class="ml-compare" data-ml-par-before visibility="hidden"/>
+     <path d="M36 232Q252 449 468 24" class="ml-curve" data-ml-curve/>
+     <circle cx="182" cy="305" r="5.6" class="ml-vertex-dot" data-ml-vertex-dot/>
+    </g>
+    <g transform="translate(182 337)" class="ml-handle ml-vertex-handle" data-ml-vertex-handle tabindex="0" role="slider" aria-label="Координата вершины по оси x" aria-valuemin="-4" aria-valuemax="4" aria-valuenow="-2" aria-valuetext="−2"><circle class="ml-touch" r="35"/><circle class="ml-handle-depth" r="14" cy="3"/><g class="ml-handle-face"><circle class="ml-handle-ring" r="14"/><circle class="ml-handle-fill" r="9.5"/></g></g>
+
+    <text class="ml-axis-text ml-vertex-label" data-ml-vertex-label>−2</text>
+   </svg>
+   </div>
+   <div data-ml-pane="rotation" hidden>
+   <svg class="ml-chart" viewBox="67 32 370 389" role="img" aria-label="Поворот треугольника на координатной плоскости" aria-describedby="ml-rotate-desc">
+    <desc id="ml-rotate-desc" data-ml-rotate-desc>Треугольник ABC на координатной сетке. C расположен на одну клетку выше начала координат.</desc>
+    <defs><pattern id="ml-rotate-grid" x="252" y="228" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" class="ml-grid-line" fill="none"/></pattern></defs>
+    <rect x="77" y="53" width="350" height="350" fill="url(#ml-rotate-grid)"/>
+    <path d="M77 228H427m-8-5 8 5-8 5M252 403V53m-5 8 5-8 5 8" class="ml-axes"/>
+    <g class="ml-axis-text"><text x="418" y="216" class="ml-italic">x</text><text x="266" y="62" class="ml-italic">y</text><text x="259" y="248">0</text><text x="214" y="247">−1</text><text x="181" y="247">−2</text><text x="283" y="247">1</text><text x="264" y="199">1</text><text x="263" y="270">−1</text><text x="263" y="305">−2</text></g>
+    <polygon points="147,298 217,298 252,193" class="ml-ghost" data-ml-ghost visibility="hidden"/>
+    <polygon points="147,298 217,298 252,193" class="ml-triangle" data-ml-triangle/>
+    <g data-ml-base-labels class="ml-coordinate-label"><text x="127" y="314">A</text><text x="221" y="318">B</text><text x="274" y="178">C</text></g>
+    <g data-ml-result-labels class="ml-coordinate-label" visibility="hidden"><text x="157" y="120">A′</text><text x="155" y="188">B′</text><text x="295" y="218">C′</text></g>
+    <circle r="6" class="ml-follow" data-ml-rotation-point cx="252" cy="193"/>
+   </svg>
+   </div>
+  </div>
+  <div class="ml-panel-footer">
+   <div class="ml-actions" data-ml-slide-controls><button type="button" class="ml-button ml-key" data-ml-nudge="-1" aria-label="На одну клетку влево">←</button><button type="button" class="ml-button ml-key" data-ml-nudge="1" aria-label="На 1 клетку вправо">→</button><span class="ml-key-caption">Одна клавиша = одно деление</span></div>
+   <button type="button" class="ml-button ml-primary ml-raised" data-ml-turn hidden><span aria-hidden="true">↻</span> Повернуть на 90°</button>
+   <fieldset class="ml-answers" data-ml-answers hidden><legend class="ml-sr">Собери ответ</legend><div class="ml-answer-slots" data-ml-slots></div><div class="ml-actions ml-number-tray" data-ml-choices></div></fieldset>
+   <p class="ml-feedback" data-ml-feedback role="status" aria-atomic="true"></p>
+   <output class="ml-formula" data-ml-formula hidden></output>
+   <div class="ml-actions">
+    <button type="button" class="ml-button ml-primary ml-raised" data-ml-check hidden>Проверить</button>
+    <button type="button" class="ml-button ml-primary ml-raised" data-ml-next hidden>Решить самому</button>
+    <button type="button" class="ml-button ml-hint" data-ml-hint hidden>Подсказка</button>
+   </div>
+   <button type="button" class="ml-button ml-reset" data-ml-reset>↺ Заново</button>
+  </div>
+ </div>
+</section>
+
+<section class="wrap presentation-block" id="presentations" aria-labelledby="presentation-title">
+  <header class="presentation-heading">
+    <h2 id="presentation-title">Уроки на слайдах.</h2>
+    <p>Двигай точки, проверяй догадку и разбирай решение на чертеже.</p>
+  </header>
+  <div class="presentation-list">
+    <a class="presentation-entry" href="presentations/index.html?lesson=normal#1">
+      <div><h3>Короткий путь</h3><span>Геометрия · 8–9 класс</span></div><canvas data-lesson-preview="normal" data-position="-2" width="900" height="650" aria-hidden="true"></canvas>
+    </a>
+    <a class="presentation-entry" href="presentations/index.html?lesson=tangent#1">
+      <div><h3>Поймать касательную</h3><span>Производная · 10–11 класс</span></div><canvas data-lesson-preview="tangent" data-position="1" width="900" height="650" aria-hidden="true"></canvas>
+    </a>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap closing-in"><h2>Давай проведём<br>первый урок.</h2><button class="pill" type="button" disabled>Перейти в Telegram</button></div>
+</section>
+</main>
+<footer class="wrap footer"><a class="wordmark" href="#top"><span>ПО</span> СУЩЕСТВУ<span class="brand-dot">.</span></a><p>Демонстрационный лендинг. Имя и портрет вымышлены.</p><a href="#top">Наверх</a></footer>
+</body>
+</html>
