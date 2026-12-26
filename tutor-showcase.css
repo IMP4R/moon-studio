@@ -1,0 +1,88 @@
+.tutor-showcase {
+  padding: clamp(42px, 7vw, 94px) 0;
+  scroll-margin-top: 12px;
+}
+.tutor-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.tutor-heading :is(h1,h2) {
+  margin: 0;
+  color: #f5f4f3;
+  font-size: clamp(33px, 5vw, 64px);
+  font-weight: 300;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.tutor-heading > a,
+.tutor-hero-link,
+.tutor-index-back {
+  color: #e6d9fc;
+  font-size: 15px;
+}
+.tutor-heading > a:hover,
+.tutor-hero-link:hover,
+.tutor-index-back:hover { color: #fff; }
+.tutor-index-back { display: inline-block; margin-bottom: 30px; }
+.tutor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 3.2vw, 42px) clamp(13px, 1.75vw, 25px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.tutor-grid > li { min-width: 0; }
+.tutor-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  height: 100%;
+  color: #f2eeee;
+  border-bottom: 1px solid #39343e;
+  padding-bottom: 13px;
+  text-decoration: none;
+}
+.tutor-card-media {
+  display: block;
+  background: #19171c;
+  aspect-ratio: 21 / 13;
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  margin-bottom: 12px;
+}
+.tutor-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tutor-card strong {
+  margin: 0 0 3px;
+  font-size: clamp(18px, 1.75vw, 25px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.18;
+}
+.tutor-card small {
+  color: #bfb9c6;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.tutor-card:hover,
+.tutor-card:focus-visible { border-bottom-color: #ba9de8; }
+.tutor-card:hover strong,
+.tutor-card:focus-visible strong { color: #e9d8ff; }
+.tutor-hero-link { display: none; margin-top: 14px; width: fit-content; }
+@media (max-width: 900px) {
+  .tutor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .tutor-hero-link { display: inline-block; }
+}
+@media (max-width: 460px) {
+  .tutor-grid { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+}

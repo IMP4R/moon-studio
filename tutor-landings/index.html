@@ -3,36 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Интерактивные демо-сайты репетиторов по биологии, физике и математике.">
-  <title>Лендинги репетиторов — Moon</title>
+  <meta name="description" content="Интерактивные сайты репетиторов по биологии, физике, математике, английскому и философии.">
+  <title>Сайты для репетиторов — Moon Studio</title>
+  <link rel="stylesheet" href="../tutor-showcase.css">
   <style>
-    :root{color-scheme:dark;font:100%/1.5 system-ui,sans-serif;background:#101014;color:#f5f4f0}
-    *{box-sizing:border-box}
-    body{margin:0;padding:clamp(1.25rem,6vw,5rem)}
-    main{max-width:56rem;margin:auto}
-    a{color:inherit;text-underline-offset:.25em}
-    a:focus-visible{outline:2px solid #acb8ff;outline-offset:5px}
-    h1{font-size:clamp(2rem,7vw,5rem);line-height:1.04;letter-spacing:-.05em;margin:1.5rem 0 2.5rem;text-wrap:balance}
-    ul{list-style:none;padding:0;margin:0;border-bottom:1px solid #43434c}
-    li a{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;text-decoration:none;padding:1rem 0;border-top:1px solid #43434c}
-    li a:hover span:first-child{text-decoration:underline}
-    li a span:first-child{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:600}
-    li small{grid-row:2;color:#b8b8c5;font-size:.95rem}
-    li span:last-child{grid-row:1 / 3;grid-column:2;font-size:1.25rem}
+    @font-face { font-family:Sansation;src:url(../assets/sansation-Light.ttf) format("truetype");font-weight:300;font-display:swap; }
+    * { box-sizing:border-box; }
+    body { margin:0;background:#101014;color:#f5f4f0;font:16px/1.5 Sansation,system-ui,sans-serif; }
+    main { width:min(1280px,calc(100% - 40px));margin:auto; }
+    .tutor-index-back { text-decoration:none; }
+    a:focus-visible { outline:2px solid #e5dfe5;outline-offset:5px; }
   </style>
 </head>
 <body>
-  <main>
-    <a href="../#web-work">Moon Studio</a>
-    <h1>Лендинги репетиторов</h1>
-    <ul>
-      <li><a href="field-journal/"><span>Полевой дневник</span><small>Биология · Анна Белова</small><span aria-hidden="true">↗</span></a></li>
-      <li><a href="biocomic/"><span>Биокомикс</span><small>Биология · Анна Белова</small><span aria-hidden="true">↗</span></a></li>
-      <li><a href="bioos/"><span>БиоОС</span><small>Биология · Анна Белова</small><span aria-hidden="true">↗</span></a></li>
-      <li><a href="physics/"><span>Физика в опытах</span><small>Физика · Илья Волков</small><span aria-hidden="true">↗</span></a></li>
-      <li><a href="math/"><span>Математика. По существу.</span><small>Математика · Алексей Воронов</small></a></li>
-      <li><a href="math/templates/brilliant/"><span>Твой репетитор по математике</span><small>Математика · Анна Воронова</small></a></li>
-    </ul>
+  <main class="tutor-showcase" aria-labelledby="tutor-title">
+    <a class="tutor-index-back" href="../#tutor-sites">Moon Studio</a>
+    <div class="tutor-heading"><h1 id="tutor-title">Сайты для репетиторов</h1></div>
+  <ul class="tutor-grid">
+    <li><a class="tutor-card" href="field-journal/">
+      <span class="tutor-card-media"><img src="../assets/tutors/field-journal.webp" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Полевой дневник</strong>
+      <small>Биология · Анна Белова</small>
+    </a></li>
+    <li><a class="tutor-card" href="biocomic/">
+      <span class="tutor-card-media"><img src="../assets/tutors/biocomic.webp" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Биокомикс</strong>
+      <small>Биология · Анна Белова</small>
+    </a></li>
+    <li><a class="tutor-card" href="bioos/">
+      <span class="tutor-card-media"><img src="../assets/tutors/bioos.webp" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>БиоОС</strong>
+      <small>Биология · Анна Белова</small>
+    </a></li>
+    <li><a class="tutor-card" href="physics/">
+      <span class="tutor-card-media"><img src="../assets/tutors/physics.webp" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Физика в опытах</strong>
+      <small>Физика · Илья Волков</small>
+    </a></li>
+    <li><a class="tutor-card" href="math/">
+      <span class="tutor-card-media"><img src="../assets/math-showcase.jpg" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Математика. По существу</strong>
+      <small>Математика · Алексей Воронов</small>
+    </a></li>
+    <li><a class="tutor-card" href="math/templates/brilliant/">
+      <span class="tutor-card-media"><img src="../assets/anna-showcase.jpg" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Точка отсчёта</strong>
+      <small>Математика · Анна Воронова</small>
+    </a></li>
+    <li><a class="tutor-card" href="speak-pop/">
+      <span class="tutor-card-media"><img src="../assets/tutors/speak-pop.webp" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>SpeakPop</strong>
+      <small>Английский · Лера Соколова</small>
+    </a></li>
+    <li><a class="tutor-card" href="https://imp4r.github.io/philosophy-course/index.html">
+      <span class="tutor-card-media"><img src="../assets/philosophy-showcase.jpg" alt="" width="672" height="416" loading="lazy" decoding="async"></span>
+      <strong>Курс философии</strong>
+      <small>Лекции и программа курса</small>
+    </a></li>
+  </ul>
   </main>
 </body>
 </html>
