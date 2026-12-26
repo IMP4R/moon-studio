@@ -80,7 +80,7 @@ function bindStageInput(canvas, panel, scene, control) {
   function paint(canvasValue) {
     const value = Number(dial.value);
     values.set(number,value);
-    display.value=fmt(value)+(scene==='cut'||scene==='fill'?'%':'');
+    display.value=fmt(value)+(scene==='cut'||scene==='fill'?'%':scene==='shear'?' кл.':'');
     const metrics = measureScene(scene,value);
     readings.replaceChildren(...metrics.map(([label,value])=>{
       const group = element('div');
@@ -126,7 +126,7 @@ function bindStageInput(canvas, panel, scene, control) {
     const width=Math.min(rect.width,rect.height*W/H);
     const left=rect.left+(rect.width-width)/2;
     const x=(event.clientX-left)/width*W;
-    const requested = scene==='shear' ? gesture.value+(event.clientX-gesture.x)*12/width
+    const requested = scene==='shear' ? gesture.value+(event.clientX-gesture.x)/width*W/68
       : scene==='normal' ? (x-410)/73
       : scene==='tangent' ? (x-392)/242
       : gesture.value+(event.clientX-gesture.x)*(scene==='fill'?-1:1)*180/width;

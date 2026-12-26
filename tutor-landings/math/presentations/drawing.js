@@ -253,7 +253,7 @@ function drawShear(ctx,type,value) {
   const scale=68, left=245, bottom=465, width=6*scale;
   const {stroke,segment}=pen(ctx);
   paperBoard(ctx,'#e1e8dd',left,bottom,scale);
-  const x = level => left+value*44*level/4;
+  const x = level => left+value*scale*level/4;
   const y = level => bottom-scale*level;
   for(let i=0;i<4;i++){
     const lx=x(i),rx=x(i+1);
