@@ -27,6 +27,7 @@
 .lesson-plate .mint-piece { fill:var(--mint); }
 .lesson-plate .outline-piece { fill:none; stroke:var(--lines); stroke-width:2; stroke-dasharray:6 5; }
 .lesson-plate .grid-cell { fill:var(--mint); }
+.lesson-plate .grid-base { fill:#edf5ee; }
 [data-theme=paper] .lesson-plate {
   --plate-ink:#25223c;
   --lines:#626580;

@@ -101,8 +101,8 @@ function drawNormal(ctx, type, q, solved) {
   text('P',p[0]+23,p[1]-24,'#e6e9f4',30);
   const coincides=Math.abs(q-foot)<1e-6;
   if(coincides){
-    stroke([[p[0]+14,axis],[p[0]+14,axis-14],[p[0],axis-14]],'#abc1ed',1.8);
-    text('Q = H',target[0]+24,axis-34,'#f4bc8b',27);
+    stroke([[p[0]+27,axis],[p[0]+27,axis-27],[p[0],axis-27]],'#abc1ed',1.8);
+    text('Q = H',target[0]+40,axis-34,'#f4bc8b',27);
   } else {
     text('Q',target[0]+(q<foot?-37:21),axis-34,'#f4bc8b',30);
   }

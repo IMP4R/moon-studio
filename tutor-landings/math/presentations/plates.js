@@ -103,7 +103,7 @@ const lessonPlates = (() => {
         const piece=solved
           ? shape('93,194 405,194 445,62 93,62','violet-piece')+
             group('piece-transfer measured-cut',shape('405,194 445,194 445,62','blue-piece'))+
-            group('area-cells',cells)
+            group('area-cells',box(93,62,352,132,'grid-base')+cells)
           : shape('53,194 405,194 445,62 93,62','mint-piece');
         return piece+bracket(solved?93:53,220,352,'8 клеток')+
           line(471,62,471,107)+line(471,148,471,194)+line(464,62,478,62)+line(464,194,478,194)+label(471,128,'3');
@@ -129,8 +129,8 @@ const lessonPlates = (() => {
         box(194,162,92,92,solved?'amber-piece tile-build':'outline-piece')+
         bracket(194,271,92,'4')+label(313,209,'4')+label(240,209,solved?'16':'?','big')],
       transfer: [540,288,'Квадрат x² и две полосы равной ширины по пять x',solved=>
-        box(27,65,161,78,'mint-piece')+label(107,44,'10x')+
-        line(107.5,65,107.5,143,'fold')+
+        box(27,48,156,117,'mint-piece')+label(105,24,'10x')+
+        line(105,48,105,165,'fold')+
         line(214,104,261,104,'fold trace')+line(249,94,261,104)+line(261,104,249,114)+
         box(300,25,117,117,'violet-piece')+label(358,88,'x²')+
         group('tile-build',box(417,25,78,117,'mint-piece')+label(456,88,'5x'))+
