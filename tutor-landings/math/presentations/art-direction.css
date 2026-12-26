@@ -1,0 +1,243 @@
+/* Approved visual languages of the two tutor sites, used by their lesson viewer. */
+body[data-theme=workshop] {
+  --bg:#101010; --ink:#f7f7f7; --muted:#c0bec4; --accent:#b4a8ff;
+  --line:#363538; --paper:#171717; --control:#282531; --solved:#251f37; --focus:#b4a8ff;
+}
+body[data-theme=workshop][data-view=rule] {
+  --bg:#e4e2e0; --ink:#171717; --muted:#48454c; --accent:#54429a;
+  --line:#ada9b1; --paper:#eeecea; --control:#d9d4e5; --focus:#54429a;
+}
+body[data-theme=workshop][data-view=transfer] { --bg:#191724; --paper:#201c2b; }
+body[data-theme=paper] {
+  --bg:#f4f3f1; --ink:#18181a; --muted:#494849; --accent:#244dbe;
+  --paper:#fff; --line:#cbc9c4; --control:#eceff8; --solved:#dff0e5; --focus:#244dbe;
+}
+body[data-theme=paper]:has(.folio[data-layout=diptych]),
+body[data-theme=paper]:has(.folio[data-layout=strip]) { --bg:#fff; }
+body[data-theme=paper]:has(.folio[data-layout=shearing]) { --bg:#e7efe8; }
+body[data-theme=paper]:has(.folio[data-layout=graph-outcome]) { --bg:#fff; }
+
+[data-theme=workshop] .top #name { text-transform:none; letter-spacing:-.062em; }
+[data-theme=workshop] .context { color:var(--muted); font-weight:500; }
+[data-theme=workshop] .top, [data-theme=workshop] .step-nav { border-color:var(--line); }
+[data-theme=workshop] .folio .explanation { letter-spacing:-.02em; }
+[data-theme=workshop] .check h1 { color:var(--ink); }
+[data-theme=workshop] .folio.rule::before { content:none; }
+[data-theme=workshop] .folio.rule .formula-plaque { color:#3e326c; border-color:#a9a0b7; }
+
+[data-theme=workshop] .folio.check,
+[data-theme=paper] .folio.check {
+  width:100%; min-height:0; margin:0;
+  padding:clamp(20px,5vh,60px) 0;
+  border:0; border-radius:0; background:none;
+}
+[data-theme=workshop] .folio.transfer .work,
+[data-theme=paper] .folio.transfer .work,
+[data-theme=paper] .folio.check .work,
+[data-theme=paper] .folio.check .copy {
+  padding:0; margin:0; background:none; border:0; border-radius:0;
+}
+[data-theme] .folio.lab .controls {
+  margin:0; padding:12px 0 0; border:0; border-top:1px solid var(--line); border-radius:0;
+  background:none;
+}
+[data-theme] .folio.lab .readings { margin-top:7px; }
+[data-theme] .folio.lab .readings > div + div {
+  padding-inline-start:8px;
+  border-inline-start:1px solid var(--line);
+}
+[data-theme=workshop] .readings dd { font-family:Inter,sans-serif; font-weight:500; letter-spacing:-.06em; }
+[data-theme=workshop] .folio.lab .scene {
+  border:0; background:#0b0b0d;
+  box-shadow:inset 0 0 0 1px #ffffff17;
+}
+[data-theme=paper] .folio.lab .scene {
+  border:1px solid #d5d9d4; border-radius:10px; background:#fff;
+  box-shadow:0 12px 26px #3a483217;
+}
+[data-theme=paper] .folio.lab .scene canvas { background:#fff; }
+[data-theme=paper] .folio.check .scene,
+[data-theme=paper] .folio.transfer .scene,
+[data-theme=paper] .folio.cover .scene { overflow:visible; border:0; box-shadow:none; background:none; }
+[data-theme=workshop] .folio.transfer .scene { border:0; }
+[data-theme=workshop] .folio.check .choice { background:transparent; }
+[data-theme] .folio .choice[data-state=correct] { background:var(--solved); border-color:var(--accent); }
+[data-theme=paper] .choice { border-radius:9px; }
+[data-theme=paper] .choice:hover { background:#eef1fa; }
+[data-theme=paper] .folio .formula-plaque { color:#1e445b; background:none; border:0; border-block:1px solid #b9c9c4; }
+[data-theme=paper] .folio.cover .explanation { margin-top:.8em; }
+[data-theme=paper] .context { color:#365a40; }
+[data-theme=paper] .step-nav #forward { background:#238047; box-shadow:0 3px 0 #146236; }
+[data-theme=paper] .step-nav #forward:active { transform:translateY(2px); box-shadow:0 1px 0 #146236; }
+[data-theme=paper] .step-nav a[aria-current=step] { background:#e9f1e8; color:#245535; }
+
+.motion-control {
+  font-size:14px; padding:7px 12px; min-height:37px;
+  background:transparent; line-height:1.28;
+}
+.motion-control:hover { background:var(--control); }
+[data-theme=paper] .motion-control { border-radius:7px; }
+.motion-control.replay { margin-inline-start:auto; }
+[data-theme=workshop] .folio.check[data-layout=dispatch] .scene { background:none; }
+
+[data-theme=workshop] .lesson-plate {
+  --plate-ink:#f0edf7; --lines:#a3a0ae; --blue:#79a5ff; --amber:#ebab6b;
+  --violet:#9785d2; --mint:#acbfcc;
+}
+[data-theme=workshop] .plate-rule,
+[data-theme=workshop] .plate-squareGrowth {
+  --plate-ink:#171717; --lines:#56515b; --blue:#acc0eb; --amber:#eab984;
+  --violet:#b8a5e0; --mint:#c1d6c7;
+}
+.plate-routes,.plate-profile,.plate-ledger {
+  background:none;
+}
+[data-theme=workshop] .lesson-plate text { font-family:Inter,sans-serif; font-weight:500; }
+[data-theme=workshop] .lesson-plate text.small { font-family:Inter,sans-serif; font-size:22px; }
+[data-theme=workshop] .plate-measure .thread { stroke:#f4bb7d; stroke-width:3.2; }
+
+[data-theme=paper] .lesson-plate {
+  --plate-ink:#192028; --lines:#5b626a; --blue:#8eaff6; --violet:#d9c9ec;
+  --amber:#efbf5e; --mint:#b6d6ba;
+  padding:clamp(2px,.85vw,14px);
+}
+[data-theme=paper] .lesson-plate text { font-family:Kurale,Georgia,serif; }
+[data-theme=paper] .lesson-plate text.small { font-size:25px; }
+[data-theme=paper] .lesson-plate svg { overflow:visible; }
+[data-theme=paper] .plate-pair,.plate-cutline,.plate-cells,.plate-mistake,.plate-split,.plate-vertex,.plate-balance {
+  background:none;
+}
+[data-theme=paper] .plate-cells {
+  background:linear-gradient(90deg,transparent 11%,#e0e9e2 11% 89%,transparent 89%);
+}
+[data-theme=paper] .plate-mistake {
+  background:radial-gradient(ellipse at 63% 62%,#d1dff5 0,#eaf0fb 51%,transparent 73%);
+}
+[data-theme=paper] .plate-balance {
+  background:linear-gradient(90deg,#e9efe9 0 57%,transparent 57%);
+}
+[data-theme=paper] .plate-vertex {
+  background:repeating-linear-gradient(0deg,#53749e17 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,#53749e17 0 1px,transparent 1px 24px),#f6f9ff;
+}
+[data-theme=paper] .plate-pair .construction { opacity:.62; }
+
+@media(min-width:761px) {
+  [data-theme=workshop] .folio[data-layout=dispatch] {
+    grid-template-areas:"copy drawing" "task drawing"; grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
+    gap:clamp(18px,3vw,48px); align-content:center; min-height:68svh;
+  }
+  [data-theme=workshop] .folio[data-layout=dispatch] .scene { width:100%; max-width:none; }
+  [data-theme=workshop] .folio[data-layout=dispatch] h1 { font-size:clamp(42px,5.75vw,94px); }
+  [data-theme=workshop] .folio[data-layout=profile] {
+    grid-template-areas:"drawing copy"; grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);
+    text-align:left; justify-items:stretch;
+  }
+  [data-theme=workshop] .folio[data-layout=profile] .scene { width:100%; }
+  [data-theme=workshop] .folio[data-layout=profile] .explanation { margin-inline:0; max-width:32ch; }
+  [data-theme=workshop] .folio[data-layout=ledger] .scene { width:min(100%,720px); }
+  [data-theme=workshop] .folio[data-layout=contact] {
+    grid-template-areas:"copy drawing"; grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);
+    min-height:69svh;
+  }
+  [data-theme=workshop] .folio[data-layout=contact] .copy { align-self:center; margin:0; }
+  [data-theme=workshop] .folio[data-layout=contact] .scene { background:none; width:100%; }
+  [data-theme=workshop] .folio[data-layout=contact] .plate-cover { background:none; }
+  [data-theme=paper] .folio[data-layout=diptych] .scene { width:min(100%,920px); }
+  [data-theme=paper] .folio[data-layout=strip] {
+    grid-template-areas:"drawing copy"; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    text-align:left; justify-items:stretch;
+  }
+  [data-theme=paper] .folio[data-layout=strip] .scene { width:100%; }
+  [data-theme=paper] .folio[data-layout=strip] h1 span { display:block; }
+  [data-theme=paper] .folio[data-layout=strip] .explanation { margin-inline:0; }
+}
+@media(max-width:760px) {
+  [data-theme=workshop] .folio[data-layout=dispatch] .scene,
+  [data-theme=paper] .folio[data-layout=repair] .scene { width:100%; }
+  [data-theme] .folio .readings dd { font-size:clamp(20px,5vw,25px); }
+}
+@media(max-width:390px) {
+  [data-theme] .folio[data-layout=dispatch] h1,
+  [data-theme] .folio[data-layout=repair] h1,
+  [data-theme] .folio[data-layout=profile] h1,
+  [data-theme] .folio[data-layout=strip] h1 { line-height:1.08; }
+}
+[data-theme=workshop] .lesson-plate .rail { fill:url(#steel-section); }
+[data-theme=workshop] .lesson-plate .marker { fill:url(#pin-blue); }
+.lesson-plate .rail-tick { stroke:#ece9f3;stroke-opacity:.55;stroke-width:1; }
+.lesson-plate .pin-socket { fill:#272631;stroke:#8c8799;stroke-width:1; }
+[data-theme=paper] :is(.plate-pair,.plate-mistake,.plate-split,.plate-balance) .blue-piece { fill:url(#sheet-blue); }
+[data-theme=paper] :is(.plate-pair,.plate-mistake,.plate-split,.plate-balance) .violet-piece { fill:url(#sheet-lilac); }
+[data-theme=paper] :is(.plate-pair,.plate-mistake,.plate-split,.plate-balance) .mint-piece { fill:url(#sheet-green); }
+[data-theme=paper] :is(.plate-pair,.plate-mistake,.plate-split,.plate-balance) .amber-piece { fill:url(#sheet-gold); }
+[data-theme=paper] :is(.plate-pair,.plate-mistake,.plate-split,.plate-balance) :is(.blue-piece,.violet-piece,.mint-piece,.amber-piece) {
+  stroke:#ffffffad;stroke-width:1;
+  filter:drop-shadow(0 3px 2px #1f25322a);
+}
+/* The tangent reaches its clearest statement in the same dark optical field. */
+body[data-theme=workshop][data-view=rule]:has(.plate-squareGrowth) {
+  --bg:#171421; --ink:#f6f2fd; --muted:#c9c1d9; --accent:#b4a8ff;
+  --line:#555062; --paper:#211c2c; --focus:#b4a8ff;
+}
+[data-theme=workshop] .plate-squareGrowth {
+  --plate-ink:#f4f0fe; --lines:#b6aacd;
+}
+[data-theme=workshop] .plate-squareGrowth text:nth-of-type(n) { fill:currentColor; }
+[data-theme=workshop] .plate-squareGrowth .tile-build text { fill:#1f2135; }
+[data-theme=workshop] .folio:has(.plate-squareGrowth) .formula-plaque { color:#d5c9fa; }
+@media(min-width:761px) {
+  [data-theme=workshop] .folio:has(.plate-squareGrowth) {
+    grid-template-areas:"copy drawing" "formula drawing";
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  }
+  [data-theme=workshop] .folio:has(.plate-squareGrowth) .scene { width:100%; max-width:none; }
+}
+.scene[data-route="0"] [data-route]:not([data-route="0"]),
+.scene[data-route="1"] [data-route]:not([data-route="1"]),
+.scene[data-route="2"] [data-route]:not([data-route="2"]) { opacity:.28; }
+.scene[data-route="0"] [data-route="0"] path,
+.scene[data-route="1"] [data-route="1"] path,
+.scene[data-route="2"] [data-route="2"] path { stroke-width:5; }
+[data-theme=paper] .folio.rule.has-plate .formula-plaque {
+  background:none; color:#1e445b; border:0; border-top:1px solid #aebfb5;
+  padding-inline:0; text-align:left;
+}
+[data-theme=paper] .folio.check.has-plate[data-subject=cut] { background:none; }
+body[data-theme=paper]:has(.folio[data-layout=tracing]) { --bg:#edf3ed; }
+body[data-theme=paper]:has(.plate-balance) { --bg:#f4f3f1; }
+body[data-theme=paper]:has(.folio[data-layout=count]) { --bg:#f6faf6; }
+@media(min-width:761px) {
+  [data-theme=paper] .folio.rule:has(.plate-balance) {
+    grid-template-areas:"copy drawing" "formula drawing";
+    grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  }
+  [data-theme=paper] .folio.rule:has(.plate-balance) .scene { width:100%; max-width:none; }
+  [data-theme=paper] .folio.lab[data-subject=fill] {
+    grid-template-areas:"copy drawing" "controls drawing";
+    grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);
+  }
+  [data-theme=paper] .folio.lab[data-layout=shearing] {
+    grid-template-areas:"copy drawing" "copy controls";
+    grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr);
+  }
+  [data-theme=paper] .folio.lab[data-layout=shearing] .copy { align-self:center; }
+  [data-theme=paper] .folio.lab[data-layout=shearing] .controls {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:22px;
+  }
+  [data-theme=paper] .folio.lab[data-layout=shearing] :is(.control-head,input) { grid-column:1; }
+  [data-theme=paper] .folio.lab[data-layout=shearing] .readings { grid-column:2;grid-row:1/4;border-top:0; }
+  [data-theme=paper] .folio.lab[data-layout=shearing] .motion-control { grid-column:1;justify-self:start; }
+}
+@media(max-width:500px) {
+  body:is([data-theme=workshop],[data-theme=paper]) #deck { align-content:start; }
+  [data-theme] .folio { padding-block-start:clamp(26px,5svh,46px); }
+}
+[data-theme=paper] .folio.lab[data-layout=shearing] .scene { border:0;box-shadow:none;background:#e7efe8; }
+[data-theme=paper] .folio.lab[data-layout=shearing] .scene canvas { background:#e7efe8; }
+
+@media(max-width:760px) {
+  [data-theme] .folio.rule.has-plate { grid-template-areas:"copy" "drawing" "formula"; }
+  [data-theme=workshop] .folio[data-layout=dispatch] .choices { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+  [data-theme=workshop] .folio[data-layout=dispatch] .choice { padding-inline:5px; }
+}

@@ -37,9 +37,9 @@ function pen(ctx) {
 
 function metalBackdrop(ctx, centerX, centerY, grid) {
   const bg = ctx.createRadialGradient(centerX,centerY,25,centerX,centerY,630);
-  bg.addColorStop(0,'#1d222a');
-  bg.addColorStop(.52,'#121518');
-  bg.addColorStop(1,'#0a0a0b');
+  bg.addColorStop(0,'#262530');
+  bg.addColorStop(.54,'#15141a');
+  bg.addColorStop(1,'#0c0c0e');
   ctx.fillStyle = bg;
   ctx.fillRect(0,0,W,H);
   ctx.strokeStyle = '#b7c8e319';
@@ -156,10 +156,10 @@ function drawTangent(ctx,type,h,solved) {
 }
 
 const paperColors = {
-  blue:['#3152ba','#5574dd','#9fb5fb'],
-  lilac:['#b8a5ee','#d7c8ff','#eee8fc'],
-  yellow:['#edb84c','#ffda7c','#fff1cb'],
-  mint:['#5b976b','#9ad2a7','#d7efdb']
+  blue:['#658bdf','#89a9f3','#bbcfff'],
+  lilac:['#bda8da','#d3c0eb','#e9dcf9'],
+  yellow:['#d48e3d','#edb459','#ffdc90'],
+  mint:['#84b089','#a7cea6','#d7ebd4']
 };
 
 function paper(ctx, points, palette, grain = 1) {
@@ -170,7 +170,7 @@ function paper(ctx, points, palette, grain = 1) {
   ctx.beginPath();
   points.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
   ctx.closePath();
-  ctx.shadowColor='#19213938';ctx.shadowBlur=20;ctx.shadowOffsetY=11;
+  ctx.shadowColor='#1723314a';ctx.shadowBlur=10;ctx.shadowOffsetY=7;
   const gradient = ctx.createLinearGradient(minX,minY,maxX,maxY);
   gradient.addColorStop(0,palette[2]);gradient.addColorStop(.4,palette[1]);gradient.addColorStop(1,palette[0]);
   ctx.fillStyle=gradient;ctx.fill();
@@ -200,7 +200,7 @@ function paperBoard(ctx,tint,gx,gy,scale) {
 
 function drawCut(ctx,type,progress,solved) {
   const {stroke,segment,text}=pen(ctx);
-  paperBoard(ctx,'#e1e8dd',126,460,66);
+  paperBoard(ctx,'#f3f6f1',126,460,66);
   const transfer = type==='transfer';
   const length = transfer ? 8 : 6;
   const altitude = transfer ? 3 : 4;
@@ -227,7 +227,7 @@ function drawFill(ctx,type,progress,solved) {
   const scale = 47;
   const px = (W-(side+band)*scale)/2;
   const py = (H-(side+band)*scale)/2+12;
-  paperBoard(ctx,'#e8e2ef',px,py,scale);
+  paperBoard(ctx,'#f4f3f9',px,py,scale);
   const x = value => px+scale*value;
   const y = value => py+scale*value;
   const square = (sx,sy,ex,ey,palette)=>paper(ctx,[[x(sx),y(sy)],[x(ex),y(sy)],[x(ex),y(ey)],[x(sx),y(ey)]],palette);
@@ -252,7 +252,10 @@ function drawFill(ctx,type,progress,solved) {
 function drawShear(ctx,type,value) {
   const scale=68, left=245, bottom=465, width=6*scale;
   const {stroke,segment}=pen(ctx);
-  paperBoard(ctx,'#e1e8dd',left,bottom,scale);
+  ctx.fillStyle='#e7efe8';
+  ctx.fillRect(0,0,W,H);
+  for(let i=left%scale;i<W;i+=scale)stroke([[i,26],[i,H-26]],'#6c91732b',1);
+  for(let i=bottom%scale;i<H;i+=scale)stroke([[28,i],[W-28,i]],'#6c91732b',1);
   const x = level => left+value*scale*level/4;
   const y = level => bottom-scale*level;
   for(let i=0;i<4;i++){
@@ -263,6 +266,16 @@ function drawShear(ctx,type,value) {
       stroke([[lx+unit*scale,y(i)],[rx+unit*scale,y(i+1)]],'#ffffff83',1.6);
     }
   }
+  const handleX=x(4)+width/2,handleY=y(4);
+  stroke([[x(4),handleY],[x(4)+width,handleY]],'#3e7357',2);
+  ctx.save();
+  ctx.shadowColor='#172b2560';ctx.shadowBlur=9;ctx.shadowOffsetY=3;
+  ctx.beginPath();
+  ctx.roundRect(handleX-49,handleY-21,98,42,19);
+  ctx.fillStyle='#246445';ctx.fill();ctx.restore();
+  stroke([[handleX-28,handleY],[handleX+28,handleY]],'#effcf0',3);
+  stroke([[handleX-20,handleY-7],[handleX-28,handleY],[handleX-20,handleY+7]],'#effcf0',3);
+  stroke([[handleX+20,handleY-7],[handleX+28,handleY],[handleX+20,handleY+7]],'#effcf0',3);
   segment(left,bottom+52,left+width,bottom+52,'6','#384264');
   segment(852,y(4),852,y(0),'4','#384264',-1);
 }

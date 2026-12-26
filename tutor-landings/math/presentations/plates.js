@@ -9,6 +9,7 @@ const lessonPlates = (() => {
   const bracket = (x,y,w,caption) =>
     line(x,y,x+w,y)+line(x,y-5,x,y+5)+line(x+w,y-5,x+w,y+5)+label(x+w/2,y+24,caption,'small');
   const group = (kind,content) => `<g class="${kind}">${content}</g>`;
+  const route = (id,content) => `<g data-route="${id}">${content}</g>`;
 
   const plates = {
     normal: {
@@ -107,7 +108,7 @@ const lessonPlates = (() => {
             group('area-cells',box(93,62,352,132,'grid-base')+cells)
           : shape('53,194 405,194 445,62 93,62','mint-piece');
         return piece+bracket(solved?93:53,220,352,'8 клеток')+
-          line(471,62,471,107)+line(471,148,471,194)+line(464,62,478,62)+line(464,194,478,194)+label(471,128,'3');
+          line(471,62,471,194)+line(464,62,478,62)+line(464,194,478,194)+label(496,128,'3');
       }]
     },
     fill: {
@@ -142,18 +143,22 @@ const lessonPlates = (() => {
   };
 
   Object.assign(plates.normal, {
-    routes:[600,308,'Три маршрута от одной точки до рельса',solved=>
-      box(36,226,528,12,'rail')+
-      line(300,48,100,226,'thread trace')+line(300,48,300,226,'ivory-line trace')+line(300,48,499,226,'blue-line trace')+
+    routes:[600,349,'Три маршрута от одной точки до рельса',solved=>
+      '<rect x="34" y="26" width="534" height="220" fill="url(#survey-grid)"/>'+
+      box(36,226,528,22,'rail')+
+      Array.from({length:31},(_,i)=>line(60+i*16,229,60+i*16,i%5?234:240,'rail-tick')).join('')+
+      '<circle cx="300" cy="48" r="13" class="pin-socket"/>'+
+      '<circle cx="100" cy="226" r="9" class="pin-socket"/><circle cx="300" cy="226" r="9" class="pin-socket"/><circle cx="499" cy="226" r="9" class="pin-socket"/>'+
+      route(0,line(300,48,100,226,'thread trace'))+route(1,line(300,48,300,226,'ivory-line trace'))+route(2,line(300,48,499,226,'blue-line trace'))+
       dot(300,48,'marker')+dot(100,226)+dot(300,226,'ivory-pin')+dot(499,226,'marker')+
-      label(300,22,'P')+label(100,270,'Медная','small')+label(300,270,solved?'Белая · Q = H':'Белая','small')+
-      label(499,270,'Синяя','small')+
+      label(300,22,'P')+label(100,282,'Медная','small')+label(300,282,solved?'Белая · Q = H':'Белая','small')+
+      label(499,282,'Синяя','small')+
       (solved?line(300,208,318,208)+line(318,208,318,226):'')],
     profile:[650,368,'Профиль длины нити: одинаковые длины слева и справа от H',()=>{
       const x = delta => 355 + 58*delta;
       const y = delta => 245-60*(Math.hypot(delta,3)-3);
       const points=Array.from({length:97},(_,i)=>(i?'L':'M')+x(i/12-4)+' '+y(i/12-4)).join(' ');
-      return line(85,263,605,263)+line(85,263,85,46)+line(x(-2),y(2),x(2),y(2),'fold trace')+
+      return '<rect x="85" y="45" width="520" height="217" fill="url(#survey-grid)"/>'+line(85,263,605,263)+line(85,263,85,46)+line(x(-2),y(2),x(2),y(2),'fold trace')+
         `<path class="thread trace" d="${points}" pathLength="1"/>`+
         dot(x(-2),y(2))+dot(x(2),y(2))+dot(x(0),y(0),'marker')+
         label(151,27,'Длина PQ','small')+label(x(-2),292,'−2')+label(x(0),292,'0 (H)')+label(x(2),292,'+2')+label(355,340,'Смещение от H','small');
@@ -236,11 +241,34 @@ const lessonPlates = (() => {
     }]
   });
 
+  function materials(subject) {
+    if(subject==='cut'||subject==='fill'){
+      return `<defs>
+        <linearGradient id="sheet-blue" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#b6ceff"/><stop offset="1" stop-color="#7296e4"/></linearGradient>
+        <linearGradient id="sheet-lilac" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e7dafa"/><stop offset="1" stop-color="#c5aee4"/></linearGradient>
+        <linearGradient id="sheet-green" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#d7eed6"/><stop offset="1" stop-color="#9fc6a1"/></linearGradient>
+        <linearGradient id="sheet-gold" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#ffdc8d"/><stop offset="1" stop-color="#edac47"/></linearGradient>
+      </defs>`;
+    }
+    return `<defs>
+      <linearGradient id="steel-section" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop stop-color="#b5b1bd"/><stop offset=".14" stop-color="#6c6975"/><stop offset=".18" stop-color="#33323a"/>
+        <stop offset=".78" stop-color="#222128"/><stop offset="1" stop-color="#44414a"/>
+      </linearGradient>
+      <radialGradient id="pin-blue" cx="30%" cy="24%" r="74%">
+        <stop stop-color="#e9f0ff"/><stop offset=".3" stop-color="#a1b9fe"/><stop offset=".63" stop-color="#526fc5"/><stop offset="1" stop-color="#314068"/>
+      </radialGradient>
+      <pattern id="survey-grid" width="29" height="29" patternUnits="userSpaceOnUse">
+        <path d="M29 0H0V29" stroke="#a9a2c2" stroke-opacity=".14" fill="none"/>
+      </pattern>
+    </defs>`;
+  }
+
   function render(subject,type,solved) {
     const [width,height,title,content]=plates[subject][type];
     const visual=document.createElement('div');
     visual.className='lesson-plate plate-'+type;
-    visual.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}" data-visual-diagram data-visual-informative="${title}">${content(solved)}</svg>`;
+    visual.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}" data-visual-diagram data-visual-informative="${title}">${materials(subject)}${content(solved)}</svg>`;
     return visual;
   }
   return {render};

@@ -87,16 +87,17 @@ function bindStageInput(canvas, panel, scene, control) {
       group.append(element('dt',label),element('dd',value));
       return group;
     }));
-    canvas.setAttribute('aria-label',metrics.map(([key,value])=>key+' '+value).join('. ')+'.');
+    canvas.setAttribute('aria-label',(scene==='shear'?'Тяни ручку верхнего края за зелёную метку. ':'')+metrics.map(([key,value])=>key+' '+value).join('. ')+'.');
     drawScene(canvas,scene,'lab',canvasValue??value);
   }
-  const demo = element('button','Показать движение','motion-control');
+  const action={normal:'Провести нить',tangent:'Сблизить точки',cut:'Перенести уголок',fill:'Вставить квадрат',shear:'Наклонить лист'}[scene];
+  const demo = element('button',action,'motion-control');
   demo.type='button';
   const end = control.end??{normal:1,tangent:.1,cut:100,fill:100}[scene];
   const stop = () => {
     cancelAnimationFrame(labFrame);
     labFrame=0;
-    demo.textContent='Показать движение';
+    demo.textContent=action;
   };
   demo.onclick=()=>{
     if(labFrame){stop();return;}
@@ -207,7 +208,7 @@ function render(focus=false, selected) {
   }
   if(slide.formula){
     const formula = element('p',slide.formula,'formula-plaque');
-    article.insertBefore(formula,fig);
+    article.append(formula);
   }
   if(slide.choices) {
     const work=element('section','','work');
@@ -234,6 +235,20 @@ function render(focus=false, selected) {
       work.append(response);
     }
     article.append(work);
+    if(slide.visual==='routes'){
+      for(const button of choices.querySelectorAll('button')){
+        const selectRoute=()=>{fig.dataset.route=button.dataset.answer;};
+        const resetRoute=()=>{
+          if(attempt===undefined)delete fig.dataset.route;
+          else fig.dataset.route=String(attempt);
+        };
+        button.addEventListener('pointerenter',selectRoute);
+        button.addEventListener('pointerleave',resetRoute);
+        button.addEventListener('focus',selectRoute);
+        button.addEventListener('blur',resetRoute);
+      }
+      if(attempt!==undefined)fig.dataset.route=String(attempt);
+    }
   }
   if(slide.reveal){
     const work=element('section','','work');
