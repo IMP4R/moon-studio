@@ -1,0 +1,132 @@
+.lesson-plate {
+  --lines:#a3b2cc;
+  --plate-ink:#f2f5fc;
+  --blue:#83abff;
+  --amber:#ffc47e;
+  --violet:#a287df;
+  --mint:#b8d5be;
+  color:var(--plate-ink);
+}
+.lesson-plate svg { display:block; width:100%; height:auto; overflow:hidden; }
+.lesson-plate text { fill:currentColor; font:500 27px Georgia,serif; dominant-baseline:middle; }
+.lesson-plate text.small { font-size:23px; }
+.lesson-plate text.big { font-size:36px; }
+.lesson-plate path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.lesson-plate .construction { stroke:var(--lines); stroke-width:1.55; }
+.lesson-plate .fold { stroke:var(--lines); stroke-width:2.4; stroke-dasharray:6 5; }
+.lesson-plate .thread { stroke:var(--amber); stroke-width:3; }
+.lesson-plate .blue-line { stroke:var(--blue); stroke-width:4; }
+.lesson-plate .low { opacity:.57; }
+.lesson-plate .rail { fill:#394357; }
+.lesson-plate .pin { fill:var(--amber); }
+.lesson-plate .marker { fill:var(--blue); }
+.lesson-plate .triangle-outline { stroke:var(--lines); stroke-width:2; fill:var(--lines); fill-opacity:.12; }
+.lesson-plate .violet-piece { fill:var(--violet); }
+.lesson-plate .blue-piece { fill:var(--blue); }
+.lesson-plate .amber-piece { fill:var(--amber); }
+.lesson-plate .mint-piece { fill:var(--mint); }
+.lesson-plate .outline-piece { fill:none; stroke:var(--lines); stroke-width:2; stroke-dasharray:6 5; }
+.lesson-plate .grid-cell { fill:var(--mint); }
+[data-theme=paper] .lesson-plate {
+  --plate-ink:#25223c;
+  --lines:#626580;
+  --blue:#8ba3f2;
+  --violet:#c4b8ea;
+  --amber:#f4d378;
+  --mint:#a9d0b1;
+}
+[data-theme=workshop] .plate-rule {
+  --plate-ink:#252836;
+  --lines:#505c72;
+  --blue:#a6bcf0;
+  --violet:#c6b7e5;
+  --amber:#f4c38c;
+}
+[data-theme=workshop] .plate-cover {
+  background:radial-gradient(ellipse at 63% 65%,#25334b 0,transparent 71%);
+}
+[data-theme=workshop] .cover.has-plate .scene::after { content:none; }
+[data-theme=paper] .cover.has-plate .scene { transform:none; background:#fff; }
+[data-theme=paper] .cover.has-plate .scene::after { content:none; }
+[data-theme=paper] .plate-cover, [data-theme=paper] .plate-rule {
+  background:repeating-linear-gradient(0deg,#ffffff00 0 23px,#48466c0c 23px 24px),#f7f7ff;
+}
+[data-theme=paper] .plate-transfer { background:#f6faf6; }
+[data-theme=workshop] .plate-transfer { background:#101520; }
+[data-theme=workshop] .plate-check { background:#202335; }
+.motion-control {
+  display:block;
+  margin-block-start:12px;
+  padding:7px 12px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.motion-control:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) {.motion-control.replay{display:none}}
+@media(prefers-reduced-motion:no-preference) {
+  .lesson-plate.play .trace { animation:trace .7s ease-out var(--delay,0ms) both; }
+  .lesson-plate.play .fold.trace { animation:line-in .62s ease-out both; }
+  .lesson-plate.play .tile-build { animation:place .56s cubic-bezier(.15,.7,.25,1) both; }
+  .lesson-plate.play .second { animation-delay:.16s; }
+  .lesson-plate.play .third { animation-delay:.33s; }
+  .lesson-plate.play .piece-transfer { animation:transfer-cut .85s cubic-bezier(.15,.7,.25,1) .18s both; }
+  .lesson-plate.play .piece-insert { animation:insert-piece .8s cubic-bezier(.15,.7,.25,1) .25s both; }
+  .lesson-plate.play .measured-cut { --cut-left:-352px; }
+  .lesson-plate.play .area-cells { animation:line-in .42s ease-out .85s both; }
+  @keyframes transfer-cut {
+    0% { transform:translateX(var(--cut-left,-395px)); opacity:0 }
+    25% { opacity:1 }
+    53% { transform:translate(-152px,-28px) }
+    100% { transform:translate(0); opacity:1 }
+  }
+  @keyframes insert-piece { from{transform:translateX(120px);opacity:0} to{transform:translateX(0);opacity:1} }
+  @keyframes trace { from{stroke-dasharray:0 1} to{stroke-dasharray:1 0} }
+  @keyframes line-in { from{opacity:0} to{opacity:1} }
+  @keyframes place { from{transform:translateY(-13px);opacity:0} to{transform:translateY(0);opacity:1} }
+}
+[data-theme] .rule.has-plate .scene { transform:none; box-shadow:none; width:min(100%,600px); }
+[data-theme] .check.has-plate .scene { filter:none; }
+@media(min-width:761px){
+  [data-theme] .rule.has-plate {
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    grid-template-areas:"drawing copy" "drawing formula";
+    row-gap:18px;
+  }
+  [data-theme] .rule.has-plate .copy { align-self:end; }
+  [data-theme] .rule.has-plate .formula-plaque { align-self:start; font-size:clamp(25px,3vw,54px); }
+  [data-theme=paper] .transfer.has-plate {
+    grid-template-areas:"copy drawing" "task drawing";
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  }
+  [data-theme=paper] .transfer.has-plate .copy { display:block; }
+  [data-theme=paper] .transfer.has-plate .explanation { margin-top:.65em; }
+}
+@media(max-width:500px){
+  [data-theme] .check.has-plate:not(.comparison) { grid-template-areas:"copy" "drawing" "task"; grid-template-columns:minmax(0,1fr); }
+  [data-theme] .check.has-plate .scene { width:min(100%,300px); }
+}
+[data-theme] .check.has-plate[data-subject=tangent],
+[data-theme] .check.has-plate[data-subject=cut] {
+  grid-template-areas:"copy drawing" "task drawing";
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:20px clamp(22px,4vw,60px);
+}
+[data-theme] .check.has-plate[data-subject=tangent] .scene,
+[data-theme] .check.has-plate[data-subject=cut] .scene {
+  width:100%;
+  max-width:540px;
+}
+[data-theme] .check.has-plate[data-subject=cut] { background:#f7fbf9; }
+@media(max-width:760px) {
+  [data-theme] .check.has-plate[data-subject=tangent],
+  [data-theme] .check.has-plate[data-subject=cut] {
+    grid-template-areas:"copy" "drawing" "task";
+    grid-template-columns:minmax(0,1fr);
+    gap:13px;
+  }
+}
+[data-theme] .folio[data-template] h1 { line-height:1.08; }

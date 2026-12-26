@@ -99,8 +99,14 @@ function drawNormal(ctx, type, q, solved) {
   hub(ctx,p[0],p[1],19,true);
   hub(ctx,target[0],target[1],16,true);
   text('P',p[0]+23,p[1]-24,'#e6e9f4',30);
-  text('Q',target[0]+(q<foot?-37:21),axis-25,'#f4bc8b',30);
-  if(endpoint && q!==foot)text('H',p[0]+12,axis-26,'#a8bde6',26);
+  const coincides=Math.abs(q-foot)<1e-6;
+  if(coincides){
+    stroke([[p[0]+14,axis],[p[0]+14,axis-14],[p[0],axis-14]],'#abc1ed',1.8);
+    text('Q = H',target[0]+24,axis-34,'#f4bc8b',27);
+  } else {
+    text('Q',target[0]+(q<foot?-37:21),axis-34,'#f4bc8b',30);
+  }
+  if(endpoint && !coincides)text('H',p[0]+12,axis-26,'#a8bde6',26);
   if(type==='rule' || type==='check' || transfer){
     segment(p[0]+49,p[1]+2,p[0]+49,axis-2,String(height),'#86a2d4',-1);
     if (q!==foot) segment(p[0],axis+101,target[0],axis+101,String(Math.abs(q-foot)),'#9babc7',q>foot?1:-1);
@@ -121,8 +127,8 @@ function drawTangent(ctx,type,h,solved) {
   const other = [x(a+h),y((a+h)**2)];
   const slope = 2*a+h;
   metalBackdrop(ctx,475,344,[point[0],point[1],242/4,(transfer?82:118)/2]);
-  stroke([[37,y(a*a)],[865,y(a*a)]],'#a0b2ca75',2);
-  stroke([[point[0],35],[point[0],610]],'#a0b2ca75',2);
+  stroke([[37,y(a*a)],[865,y(a*a)]],'#a0b2ca40',1.5,[4,6]);
+  stroke([[point[0],35],[point[0],610]],'#a0b2ca40',1.5,[4,6]);
   text('x = '+a,point[0]+16,598,'#8495b1',22);
   const curve = Array.from({length:121},(_,i) => {
     const value=a-1.42+i*.021;
@@ -207,8 +213,8 @@ function drawCut(ctx,type,progress,solved) {
   const points = (list) => list.map(([px,py])=>[x(px),y(py)]);
   paper(ctx,points([[skew,0],[length,0],[length+skew,altitude],[skew,altitude]]),paperColors.lilac);
   paper(ctx,points([[length*t,lift],[skew+length*t,lift],[skew+length*t,altitude+lift]]),paperColors.blue);
-  const baseStart = t>.99 ? skew : 0;
-  segment(x(baseStart),y(-.65),x(baseStart+length),y(-.65),String(length),'#343a60');
+  const baseStart = t>=.99 ? skew : 0;
+  if(t===0||t>=.99)segment(x(baseStart),y(-.65),x(baseStart+length),y(-.65),String(length),'#343a60');
   segment(x(length+skew+.37),y(altitude),x(length+skew+.37),y(0),String(altitude),'#343a60',-1);
   if (t===0) stroke([[x(skew),y(0)],[x(skew),y(altitude)]],'#233771',2,[8,7]);
   if(type==='rule'||solved)text('Основание × высота',W/2,566,'#414765',25,'center','Kurale');

@@ -7,6 +7,8 @@ const id = new URLSearchParams(location.search).get('lesson');
 const lesson = Object.hasOwn(series,id) ? series[id] : undefined;
 const values = new Map();
 const attempts = new Map();
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let labFrame = 0;
 let number = 0;
 
 function element(tag, text = '', className = '') {
@@ -74,7 +76,7 @@ function bindStageInput(canvas, panel, scene, control) {
   const header = element('div','','control-head');
   header.append(label,display);
   panel.append(header,dial,readings);
-  function paint() {
+  function paint(canvasValue) {
     const value = Number(dial.value);
     values.set(number,value);
     display.value=fmt(value)+(scene==='cut'||scene==='fill'?'%':'');
@@ -85,9 +87,36 @@ function bindStageInput(canvas, panel, scene, control) {
       return group;
     }));
     canvas.setAttribute('aria-label',metrics.map(([key,value])=>key+' '+value).join('. ')+'.');
-    drawScene(canvas,scene,'lab',value);
+    drawScene(canvas,scene,'lab',canvasValue??value);
   }
-  dial.addEventListener('input',paint);
+  const demo = element('button','Показать движение','motion-control');
+  demo.type='button';
+  const end = {normal:1,tangent:.1,cut:100,fill:100}[scene];
+  const stop = () => {
+    cancelAnimationFrame(labFrame);
+    labFrame=0;
+    demo.textContent='Показать движение';
+  };
+  demo.onclick=()=>{
+    if(labFrame){stop();return;}
+    if(still.matches){dial.value=end;paint();return;}
+    const duration=1100;
+    const began=performance.now();
+    const tick=now=>{
+      if(!canvas.isConnected){stop();return;}
+      const t=Math.min(1,(now-began)/duration);
+      const value=control.start+(end-control.start)*(1-Math.pow(1-t,2));
+      // Animate the drawing continuously and quantize only the accessible slider/readings.
+      dial.value=String(value);
+      paint(value);
+      if(t<1)labFrame=requestAnimationFrame(tick);
+      else stop();
+    };
+    demo.textContent='Пауза';
+    labFrame=requestAnimationFrame(tick);
+  };
+  panel.append(demo);
+  dial.addEventListener('input',()=>{stop();paint();});
   document.fonts.ready.then(()=>{if(canvas.isConnected)paint()});
   canvas.classList.add('draggable');
   let gesture;
@@ -105,6 +134,7 @@ function bindStageInput(canvas, panel, scene, control) {
   };
   canvas.addEventListener('pointerdown',event=>{
     if(event.button!==0)return;
+    stop();
     gesture={x:event.clientX,value:Number(dial.value),id:event.pointerId};
     canvas.setPointerCapture(event.pointerId);
     if(scene==='normal'||scene==='tangent')seek(event);
@@ -125,6 +155,8 @@ function setSlide(index) {
 }
 
 function render(focus=false, selected) {
+  cancelAnimationFrame(labFrame);
+  labFrame=0;
   const index=Number(location.hash.slice(1))-1;
   number=Number.isInteger(index)&&index>=0&&index<lesson.slides.length ? index : 0;
   const slide=lesson.slides[number];
@@ -132,6 +164,7 @@ function render(focus=false, selected) {
   const attempt=attempts.get(number);
   const correct=slide.choices && attempt===slide.answer;
   const article=element('article','','folio '+slide.type);
+  article.toggleAttribute('data-template',Boolean(lesson.template));
   if(selected!==undefined) article.classList.add('response-update');
   if(correct)article.classList.add('solved');
   const words=element('div','','copy');
@@ -143,16 +176,19 @@ function render(focus=false, selected) {
   article.setAttribute('aria-labelledby',title.id);
   words.append(element('p',number===0?lesson.area:readStep(number),'context'),title,element('p',slide.copy,'explanation'));
   const fig=element('div','','scene');
-  if(slide.compare){
-    article.classList.add('comparison');
-    for(const view of slide.compare){
-      const panel=element('figure');
-      panel.append(
-        drawing(lesson.scene,slide.type,view.pose,view.caption+'. '+slide.copy),
-        element('figcaption',view.caption)
-      );
-      fig.append(panel);
-    }
+  if (slide.type!=='lab') {
+    article.classList.add('has-plate');
+    const plate=lessonPlates.render(lesson.scene,slide.type,correct&&!lesson.template);
+    fig.append(plate);
+    const replay=element('button','Повторить движение','motion-control replay');
+    replay.type='button';
+    replay.onclick=()=>{
+      plate.classList.remove('play');
+      void plate.offsetWidth;
+      plate.classList.add('play');
+    };
+    fig.append(replay);
+    if(!still.matches)plate.classList.add('play');
     article.append(words,fig);
   } else {
     const stage=drawing(lesson.scene,slide.type,slide.pose??slide.control?.start??0,slide.copy,correct);
