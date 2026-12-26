@@ -36,7 +36,7 @@
   --amber:#f4d378;
   --mint:#a9d0b1;
 }
-[data-theme=workshop] .plate-rule {
+[data-theme=workshop] .plate-rule, [data-theme=workshop] .plate-squareGrowth {
   --plate-ink:#252836;
   --lines:#505c72;
   --blue:#a6bcf0;
@@ -131,3 +131,80 @@
   }
 }
 [data-theme] .folio[data-template] h1 { line-height:1.08; }
+
+/* These arrangements follow the kind of observation, independently of slide order. */
+.lesson-plate .ivory-line { stroke:#eef0f7; stroke-width:2.1; }
+.lesson-plate .ivory-pin { fill:#eef0f7; }
+.lesson-plate .graph-ink { stroke:#4a65c7; stroke-width:3.2; }
+.lesson-plate .double-cut { stroke:#8742a7; stroke-width:2.2; stroke-dasharray:4 5; }
+.plate-profile,.plate-ledger { background:repeating-linear-gradient(0deg,#dce5ff0a 0 1px,transparent 1px 28px),#151c2a; }
+.plate-routes { background:linear-gradient(180deg,#121621,#22283a); }
+.plate-pair,.plate-cutline,.plate-cells,.plate-mistake,.plate-split,.plate-vertex,.plate-balance {
+  background:repeating-linear-gradient(0deg,#363d6b0c 0 1px,transparent 1px 26px),#f8f8fd;
+}
+.plate-vertex { background:repeating-linear-gradient(0deg,#52668918 0 1px,transparent 1px 24px),#f7faf9; }
+.plate-ledger text { font-family:Inter,sans-serif; font-variant-numeric:tabular-nums; }
+[data-theme] .folio[data-layout=dispatch],
+[data-theme] .folio[data-layout=repair] {
+  grid-template-areas:"copy drawing" "task drawing"; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  width:100%; min-height:min(67svh,700px); align-items:center;
+}
+[data-theme] .folio[data-layout=dispatch] .copy,
+[data-theme] .folio[data-layout=repair] .copy { align-self:end; }
+[data-theme] .folio[data-layout=dispatch] .work,
+[data-theme] .folio[data-layout=repair] .work { align-self:start; }
+[data-theme=paper] .folio[data-layout=diptych] .scene { width:min(100%,760px); }
+[data-theme] .folio[data-layout=profile],
+[data-theme] .folio[data-layout=ledger],
+[data-theme] .folio[data-layout=strip] {
+  grid-template-areas:"copy" "drawing"; grid-template-columns:minmax(0,1fr);
+  justify-items:center; align-content:center; text-align:center;
+}
+[data-theme] .folio[data-layout=profile] .copy,
+[data-theme] .folio[data-layout=ledger] .copy,
+[data-theme] .folio[data-layout=strip] .copy { padding:0; margin:0; }
+[data-theme] .folio[data-layout=profile] h1,
+[data-theme] .folio[data-layout=ledger] h1 { font-size:clamp(34px,5vw,81px); }
+[data-theme] .folio[data-layout=profile] h1 span,
+[data-theme] .folio[data-layout=ledger] h1 span { display:inline; }
+[data-theme] .folio[data-layout=profile] h1 span+span::before,
+[data-theme] .folio[data-layout=ledger] h1 span+span::before { content:" "; }
+[data-theme] .folio[data-layout=profile] .explanation,
+[data-theme] .folio[data-layout=ledger] .explanation { margin-inline:auto; max-width:58ch; }
+[data-theme] .folio[data-layout=profile] .scene,
+[data-theme] .folio[data-layout=ledger] .scene,
+[data-theme] .folio[data-layout=strip] .scene { width:min(100%,780px,100vh); margin:0; }
+[data-theme] .folio[data-layout=contact] .scene { margin:0; width:100%; }
+[data-theme] .folio[data-layout=contact] h1 { font-size:clamp(34px,5.4vw,85px); }
+[data-theme] .folio[data-layout=count] .scene { width:min(100%,635px); }
+[data-theme=paper] .folio[data-layout=shearing] {
+  grid-template-areas:"copy drawing" "controls drawing"; grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
+}
+[data-theme] .folio[data-layout=tracing] .scene { width:100%; }
+[data-theme] .folio[data-layout=graph-outcome] .explanation { max-width:36ch; }
+@media(prefers-reduced-motion:no-preference) {
+  .lesson-plate.play .reading-bar { transform-box:fill-box;transform-origin:left center;animation:draw-bar .55s ease-out both; }
+  .lesson-plate.play .reading-bar.second { animation-delay:.14s; }
+  .lesson-plate.play .reading-bar.third { animation-delay:.28s; }
+  .lesson-plate.play .fourth { animation-delay:.48s; }
+  .lesson-plate.play .double-cut.trace { animation:line-in .6s ease-out both; }
+  @keyframes draw-bar { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+}
+@media(max-width:760px) {
+  [data-theme] .folio[data-layout=dispatch],
+  [data-theme] .folio[data-layout=repair],
+  [data-theme] .folio[data-layout=tracing],
+  [data-theme=paper] .folio[data-layout=shearing] {
+    grid-template-columns:minmax(0,1fr); min-height:0;
+  }
+  [data-theme] .folio[data-layout=dispatch],
+  [data-theme] .folio[data-layout=repair],
+  [data-theme] .folio[data-layout=tracing] { grid-template-areas:"copy" "drawing" "task"; }
+  [data-theme=paper] .folio[data-layout=shearing] { grid-template-areas:"copy" "drawing" "controls"; }
+  [data-theme] .folio[data-layout=diptych] { grid-template-areas:"copy" "drawing"; grid-template-columns:minmax(0,1fr); }
+}
+
+[data-theme] .folio[data-layout=graph-outcome] h1 { line-height:1.08; }
+[data-theme] .folio[data-layout=diptych] h1 { line-height:1.04; }
+
+.lesson-plate .cut-overlay { fill:var(--blue); fill-opacity:.47; }

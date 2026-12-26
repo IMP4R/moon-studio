@@ -249,7 +249,25 @@ function drawFill(ctx,type,progress,solved) {
   segment(x(side),y(-.43),x(side+band),y(-.43),String(band),'#515471',-1);
 }
 
-const painters = {normal:drawNormal,tangent:drawTangent,cut:drawCut,fill:drawFill};
+function drawShear(ctx,type,value) {
+  const scale=68, left=245, bottom=465, width=6*scale;
+  const {stroke,segment}=pen(ctx);
+  paperBoard(ctx,'#e1e8dd',left,bottom,scale);
+  const x = level => left+value*44*level/4;
+  const y = level => bottom-scale*level;
+  for(let i=0;i<4;i++){
+    const lx=x(i),rx=x(i+1);
+    const points=[[lx,y(i)],[lx+width,y(i)],[rx+width,y(i+1)],[rx,y(i+1)]];
+    paper(ctx,points,i%2?paperColors.lilac:paperColors.mint,.32);
+    for(let unit=1;unit<6;unit++){
+      stroke([[lx+unit*scale,y(i)],[rx+unit*scale,y(i+1)]],'#ffffff83',1.6);
+    }
+  }
+  segment(left,bottom+52,left+width,bottom+52,'6','#384264');
+  segment(852,y(4),852,y(0),'4','#384264',-1);
+}
+
+const painters = {normal:drawNormal,tangent:drawTangent,cut:drawCut,fill:drawFill,shear:drawShear};
 function drawScene(canvas,design,type,position,solved=false) {
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
   const ctx=canvas.getContext('2d');
@@ -265,6 +283,7 @@ function measureScene(scene,value){
       return [['Путь PQ',(Number.isInteger(length)?'':'≈ ')+fmt(length)],['Высота PH','3'],['Отрезок HQ',fmt(Math.abs(value-1))]];
     }
     case 'tangent': return [['Наклон',fmt(2+value)],['Подъём',fmt(2*value+value*value)],['Шаг',fmt(value)]];
+    case 'shear': return [['Основание','6 кл.'],['Высота','4 кл.'],['Площадь','24 кл.²']];
     case 'cut': return [['Основание','6 кл.'],['Высота','4 кл.']];
     case 'fill': return [['Ширина полосок','3'],['Сторона вставки','3']];
   }

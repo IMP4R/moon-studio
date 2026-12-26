@@ -7,6 +7,7 @@ const id = new URLSearchParams(location.search).get('lesson');
 const lesson = Object.hasOwn(series,id) ? series[id] : undefined;
 const values = new Map();
 const attempts = new Map();
+const reveals = new Set();
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let labFrame = 0;
 let number = 0;
@@ -42,7 +43,7 @@ function showCatalog() {
     for(const [key,item] of Object.entries(series).filter(([,item])=>item.collection===name&&!item.template)){
       const link = element('a','','catalog-entry');
       link.href='?lesson='+key+'#1';
-      const canvas = drawing(item.scene,'cover',item.slides[0].pose,'');
+      const canvas = drawing(item.scene,'cover',item.slides[0].pose??({normal:-2,tangent:1,cut:0,fill:0}[item.scene]),'');
       canvas.setAttribute('aria-hidden','true');
       canvas.removeAttribute('role');
       const caption = element('div','','catalog-caption');
@@ -91,7 +92,7 @@ function bindStageInput(canvas, panel, scene, control) {
   }
   const demo = element('button','Показать движение','motion-control');
   demo.type='button';
-  const end = {normal:1,tangent:.1,cut:100,fill:100}[scene];
+  const end = control.end??{normal:1,tangent:.1,cut:100,fill:100}[scene];
   const stop = () => {
     cancelAnimationFrame(labFrame);
     labFrame=0;
@@ -125,7 +126,8 @@ function bindStageInput(canvas, panel, scene, control) {
     const width=Math.min(rect.width,rect.height*W/H);
     const left=rect.left+(rect.width-width)/2;
     const x=(event.clientX-left)/width*W;
-    const requested = scene==='normal' ? (x-410)/73
+    const requested = scene==='shear' ? gesture.value+(event.clientX-gesture.x)*12/width
+      : scene==='normal' ? (x-410)/73
       : scene==='tangent' ? (x-392)/242
       : gesture.value+(event.clientX-gesture.x)*(scene==='fill'?-1:1)*180/width;
     const tick=Math.round((requested-control.min)/control.step);
@@ -146,7 +148,7 @@ function bindStageInput(canvas, panel, scene, control) {
 
 function readStep(index) {
   const slide=lesson.slides[index];
-  return {cover:'Вопрос',lab:'Опыт',rule:'Разбор',check:'Проверка',transfer:'Самостоятельно'}[slide.type];
+  return slide.step??{cover:'Вопрос',lab:'Опыт',rule:'Разбор',check:'Проверка',transfer:'Самостоятельно'}[slide.type];
 }
 
 function setSlide(index) {
@@ -163,12 +165,14 @@ function render(focus=false, selected) {
   document.body.dataset.view=slide.type;
   const attempt=attempts.get(number);
   const correct=slide.choices && attempt===slide.answer;
+  const revealed=reveals.has(number);
   const article=element('article','','folio '+slide.type);
   article.toggleAttribute('data-template',Boolean(lesson.template));
   if(selected!==undefined) article.classList.add('response-update');
   if(correct)article.classList.add('solved');
   const words=element('div','','copy');
   article.dataset.subject=lesson.scene;
+  if(slide.layout)article.dataset.layout=slide.layout;
   const title=element('h1');
   title.tabIndex=-1;
   title.id='title';
@@ -178,7 +182,7 @@ function render(focus=false, selected) {
   const fig=element('div','','scene');
   if (slide.type!=='lab') {
     article.classList.add('has-plate');
-    const plate=lessonPlates.render(lesson.scene,slide.type,correct&&!lesson.template);
+    const plate=lessonPlates.render(lesson.scene,slide.visual??slide.type,(correct||revealed)&&!lesson.template);
     fig.append(plate);
     const replay=element('button','Повторить движение','motion-control replay');
     replay.type='button';
@@ -191,12 +195,13 @@ function render(focus=false, selected) {
     if(!still.matches)plate.classList.add('play');
     article.append(words,fig);
   } else {
-    const stage=drawing(lesson.scene,slide.type,slide.pose??slide.control?.start??0,slide.copy,correct);
+    const experiment=slide.experiment??lesson.scene;
+    const stage=drawing(experiment,slide.type,slide.pose??slide.control?.start??0,slide.copy,correct);
     fig.append(stage);
     article.append(words,fig);
     if(slide.control){
       const panel=element('div','','controls');
-      bindStageInput(stage,panel,lesson.scene,slide.control);
+      bindStageInput(stage,panel,experiment,slide.control);
       article.append(panel);
     }
   }
@@ -226,6 +231,25 @@ function render(focus=false, selected) {
       const response=element('p',correct?slide.why:slide.hint,'response');
       response.setAttribute('role','status');
       response.prepend(element('strong',correct?'Верно. ':'Подсказка. '));
+      work.append(response);
+    }
+    article.append(work);
+  }
+  if(slide.reveal){
+    const work=element('section','','work');
+    const reveal=element('button',revealed?'Скрыть объяснение':slide.reveal,'choice reveal');
+    reveal.type='button';
+    reveal.setAttribute('aria-expanded',String(revealed));
+    reveal.onclick=()=>{
+      if(revealed)reveals.delete(number);
+      else reveals.add(number);
+      render();
+      deck.querySelector('.reveal').focus({preventScroll:true});
+    };
+    work.append(reveal);
+    if(revealed){
+      const response=element('p',slide.why,'response');
+      response.setAttribute('role','status');
       work.append(response);
     }
     article.append(work);

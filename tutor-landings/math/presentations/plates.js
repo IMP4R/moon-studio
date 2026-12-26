@@ -48,7 +48,8 @@ const lessonPlates = (() => {
           [.63,.73,.83,.93].map((t,i)=>{
             const m=(y(t)-y(a))/(x(t)-x(a));
             return `<g style="--delay:${i*115}ms">${line(175,y(a)+m*(175-x(a)),466,y(a)+m*(466-x(a)),'thread trace low')}</g>`;
-          }).join('')+dot(x(a),y(a),'marker')+label(x(a),354,'A')+label(378,51,'y = x²','small');
+          }).join('')+line(180,y(a)+(468-1336*a)*(180-x(a))/410,470,y(a)+(468-1336*a)*(470-x(a))/410,'ivory-line trace')+
+          [.63,.73,.83,.93].map(t=>dot(x(t),y(t))).join('')+dot(x(a),y(a),'marker')+label(x(a),354,'A')+label(378,51,'y = x²','small');
       }],
       rule: [500,252,'Разность высот раскладывается на две полосы h и квадрат h²',()=>
         group('tile-build',box(69,58,139,112,'blue-piece')+label(138,119,'h'))+
@@ -139,6 +140,101 @@ const lessonPlates = (() => {
           box(417,142,78,78,'outline-piece')+label(456,182,'?','big'))+(solved?bracket(417,239,78,'5'):'')]
     }
   };
+
+  Object.assign(plates.normal, {
+    routes:[600,308,'Три маршрута от одной точки до рельса',solved=>
+      box(36,226,528,12,'rail')+
+      line(300,48,100,226,'thread trace')+line(300,48,300,226,'ivory-line trace')+line(300,48,499,226,'blue-line trace')+
+      dot(300,48,'marker')+dot(100,226)+dot(300,226,'ivory-pin')+dot(499,226,'marker')+
+      label(300,22,'P')+label(100,270,'Медная','small')+label(300,270,solved?'Белая · Q = H':'Белая','small')+
+      label(499,270,'Синяя','small')+
+      (solved?line(300,208,318,208)+line(318,208,318,226):'')],
+    profile:[650,368,'Профиль длины нити: одинаковые длины слева и справа от H',()=>{
+      const x = delta => 355 + 58*delta;
+      const y = delta => 245-60*(Math.hypot(delta,3)-3);
+      const points=Array.from({length:97},(_,i)=>(i?'L':'M')+x(i/12-4)+' '+y(i/12-4)).join(' ');
+      return line(85,263,605,263)+line(85,263,85,46)+line(x(-2),y(2),x(2),y(2),'fold trace')+
+        `<path class="thread trace" d="${points}" pathLength="1"/>`+
+        dot(x(-2),y(2))+dot(x(2),y(2))+dot(x(0),y(0),'marker')+
+        label(151,27,'Длина PQ','small')+label(x(-2),292,'−2')+label(x(0),292,'0 (H)')+label(x(2),292,'+2')+label(355,340,'Смещение от H','small');
+    }],
+    measure:plates.normal.transfer
+  });
+
+  Object.assign(plates.tangent,{
+    ledger:[570,320,'Три замера и их предел: наклон 3, 2,5, 2,1 и 2',()=>
+      label(58,38,'Шаг h','small')+label(169,38,'Подъём','small')+label(351,38,'Наклон','small')+
+      [['1','3','3',196],['0,5','1,25','2,5',163],['0,1','0,21','2,1',137],['→ 0','→ 0','2',131]].map(([h,rise,m,w],i)=>{
+        const y=77+i*58;
+        const caption=i===3?'2 · предел':m;
+        return label(58,y+14,h)+label(169,y+14,rise)+
+          group('reading-bar '+['','second','third','third'][i],box(231,y,w,28,i===3?'blue-piece':'amber-piece'))+
+          label(498,y+15,caption,'small');
+      }).join('')],
+    squareGrowth:[590,340,'Приращение площади: две полосы 1 на h и угол h на h',()=>
+      box(61,62,151,151,'outline-piece')+label(136,137,'1','big')+
+      group('tile-build',box(212,62,82,151,'blue-piece')+label(253,137,'h','big'))+
+      group('tile-build second',box(61,213,151,82,'blue-piece')+label(136,254,'h','big'))+
+      group('tile-build third',box(212,213,82,82,'violet-piece')+label(253,254,'h²','big'))+
+      label(466,118,'Прирост площади','small')+label(466,173,'h + h + h²','big')+
+      line(356,203,568,203)+label(466,239,'2h + h²','big')]
+  });
+
+  const resultTiles=(x,y,n=6,m=4,step=34)=>Array.from({length:m},(_,r)=>
+    group('tile-build '+['','second','third','fourth'][r],
+      Array.from({length:n},(_,c)=>box(x+c*step,y+r*step,step-2,step-2,'mint-piece')).join(''))).join('');
+  Object.assign(plates.cut,{
+    pair:[640,318,'Один параллелограмм и один прямоугольник из тех же двух частей',()=>
+      shape('34,222 215,222 275,88 94,88','violet-piece')+
+      line(312,88,312,222,'construction')+
+      shape('365,222 486,222 546,88 365,88','violet-piece')+
+      group('tile-build second',shape('486,222 546,222 546,88','blue-piece'))+
+      label(154,270,'Исходный лист','small')+label(455,270,'Те же детали','small')],
+    cutline:[510,272,'Две предложенные линии разреза',solved=>
+      shape('40,224 368,224 467,57 139,57','violet-piece')+
+      (solved?shape('40,224 139,224 139,57','blue-piece'):'')+
+      line(139,57,139,224,'fold trace')+(!solved?line(139,57,277,224,'double-cut trace'):'')+
+      label(117,131,'А','big')+(!solved?label(213,104,'Б','big'):'')],
+    cells:[570,315,'Прямоугольник из четырёх рядов по шесть клеток',()=>
+      resultTiles(124,48,6,4,50)+
+      shape('333,246 422,246 422,48','cut-overlay')+line(333,246,422,48,'fold trace')+bracket(124,270,298,'6 клеток')+
+      line(453,48,453,246)+line(445,48,461,48)+line(445,246,461,246)+label(483,146,'4','big')]
+  });
+
+  Object.assign(plates.fill,{
+    mistake:[472,298,'Квадратная выемка со сторонами по пять. Вставка площадью 10 закрывает только часть',solved=>{
+      const size=140*Math.sqrt(10/25);
+      return box(102,19,112,112,'violet-piece')+box(214,19,140,112,'mint-piece')+
+        box(102,131,112,140,'mint-piece')+box(214,131,140,140,'outline-piece')+
+        group(solved?'piece-insert third':'tile-build',box(214,131,solved?140:size,solved?140:size,'amber-piece')+
+          label(214+(solved?140:size)/2,131+(solved?140:size)/2,solved?'25':'10','big'))+
+        label(390,203,'5','big');
+    }],
+    split:[585,315,'Полоса 6x разложена на две одинаковые полосы 3x',()=>
+      box(42,72,168,132,'mint-piece')+line(126,72,126,204,'fold trace')+label(126,47,'6x','big')+
+      line(233,135,300,135,'fold trace')+line(288,124,300,135)+line(300,135,288,146)+
+      group('tile-build',box(331,72,84,132,'mint-piece')+label(373,136,'3x','big'))+
+      group('tile-build second',box(444,72,84,132,'mint-piece')+label(486,136,'3x','big'))+
+      bracket(331,230,84,'3')+bracket(444,230,84,'3')+
+      line(550,72,550,204)+line(543,72,557,72)+line(543,204,557,204)+label(569,138,'x','small')],
+    balance:[605,335,'Три исходные части и вставка 9 слева, отдельная компенсация справа',()=>
+      box(61,43,142,142,'violet-piece')+label(132,115,'x²')+
+      box(203,43,95,142,'mint-piece')+label(250,115,'3x')+
+      box(61,185,142,95,'mint-piece')+label(132,233,'3x')+
+      group('piece-insert third',box(203,185,95,95,'amber-piece')+label(250,233,'+9'))+
+      line(334,58,334,275)+label(465,102,'Остаток','small')+
+      box(376,133,67,61,'mint-piece')+label(410,165,'7')+
+      group('tile-build third',box(455,133,97,61,'amber-piece')+label(503,165,'−9'))+
+      label(464,242,'−2','big')+bracket(61,303,237,'x + 3')],
+    vertex:[620,352,'График параболы с вершиной при x равном минус трём',solved=>{
+      const x=t=>456+77*t, y=v=>164-34*v;
+      const points=Array.from({length:65},(_,i)=>{const t=-5.85+i*.08;return (i?'L':'M')+x(t)+' '+y((t+3)**2-2)}).join(' ');
+      return line(29,164,580,164)+line(456,28,456,307)+label(580,190,'x')+label(481,32,'y')+
+        `<path class="graph-ink trace" d="${points}" pathLength="1"/>`+
+        (solved?line(x(-3),y(-2),x(-3),164,'fold')+line(x(-3),y(-2),456,y(-2),'fold')+
+          dot(x(-3),y(-2),'marker')+label(x(-3),142,'−3','small')+label(490,y(-2),'−2','small'):'');
+    }]
+  });
 
   function render(subject,type,solved) {
     const [width,height,title,content]=plates[subject][type];
