@@ -177,7 +177,7 @@ const lessonPlates = (() => {
       group('tile-build second',box(61,213,151,82,'blue-piece')+label(136,254,'h','big'))+
       group('tile-build third',box(212,213,82,82,'violet-piece')+label(253,254,'h²','big'))+
       label(466,118,'Прирост площади','small')+label(466,173,'h + h + h²','big')+
-      line(356,203,568,203)+label(466,239,'2h + h²','big')]
+      label(466,205,'=','small')+label(466,244,'2h + h²','big')]
   });
 
   const resultTiles=(x,y,n=6,m=4,step=34)=>Array.from({length:m},(_,r)=>
